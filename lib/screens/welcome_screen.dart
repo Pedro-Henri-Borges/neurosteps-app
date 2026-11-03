@@ -1,29 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'NeuroSteps',
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF2E6F8), // Fundo lilás suave
-        textTheme: GoogleFonts.poppinsTextTheme(
-          ThemeData.light().textTheme,
-        ),
-        useMaterial3: true,
-      ),
-      home: const WelcomeNewScreen(),
-    );
-  }
-}
+import 'dados_responsavel_screen.dart'; // <--- Importa a próxima tela do fluxo
 
 class WelcomeNewScreen extends StatelessWidget {
   const WelcomeNewScreen({super.key});
@@ -128,7 +104,15 @@ class WelcomeNewScreen extends StatelessWidget {
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            // Navega para a próxima tela do fluxo
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const DadosResponsavelScreen(),
+                              ),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFFE818B),
                             foregroundColor: Colors.white,

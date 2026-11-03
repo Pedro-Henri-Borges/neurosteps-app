@@ -1,7 +1,7 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'screens/welcome_screen.dart'; // Importa a tua nova tela
+import 'screens/welcome_screen.dart'; // Importa a tela de boas-vindas
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const WelcomeNewScreen(),
+      home: const WelcomeNewScreen(), // <--- Mantém assim!
     );
   }
 }
