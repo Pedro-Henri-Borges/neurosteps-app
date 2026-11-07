@@ -1,27 +1,78 @@
 import 'package:flutter/material.dart';
+import 'inicio_screen.dart';
 
 class PerfilCriancaScreen extends StatefulWidget {
-  const PerfilCriancaScreen({super.key});
+  final String nomeResponsavel;
+  final String relacaoResponsavel;
+
+  const PerfilCriancaScreen({
+    super.key,
+    required this.nomeResponsavel,
+    this.relacaoResponsavel = 'Mãe',
+  });
 
   @override
   State<PerfilCriancaScreen> createState() => _PerfilCriancaScreenState();
 }
 
 class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
-  final TextEditingController _childNameController = TextEditingController();
-  final TextEditingController _birthDateController = TextEditingController();
-  bool _isAdditionalInfoExpanded = false;
+  final TextEditingController _nomeCriancaController = TextEditingController();
+  final TextEditingController _dataNascimentoController = TextEditingController();
+  final TextEditingController _infoAdicionaisController = TextEditingController();
+  
+  bool _mostrarInformacoesAdicionais = false;
+
+  @override
+  void dispose() {
+    _nomeCriancaController.dispose();
+    _dataNascimentoController.dispose();
+    _infoAdicionaisController.dispose();
+    super.dispose();
+  }
+
+  // Função para abrir o calendário e formatar no padrão DD/MM/AAAA
+  Future<void> _abrirCalendario(BuildContext context) async {
+    final DateTime? dataEscolhida = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2010),
+      lastDate: DateTime.now(),
+      builder: (context, child) {
+        return Theme(
+          data: ThemeData.light().copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: Color(0xFF8635D0), // Roxo principal do app
+              onPrimary: Colors.white,
+              surface: Colors.white,
+              onSurface: Color(0xFF2C2C2C),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (dataEscolhida != null) {
+      final dia = dataEscolhida.day.toString().padLeft(2, '0');
+      final mes = dataEscolhida.month.toString().padLeft(2, '0');
+      final ano = dataEscolhida.year.toString();
+      
+      setState(() {
+        _dataNascimentoController.text = '$dia/$mes/$ano';
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2E6F8), // Fundo lilás suave
+      backgroundColor: const Color(0xFFF2E6F8), // Fundo roxo claro suave
       body: SafeArea(
         child: Column(
           children: [
-            // Cabeçalho (Seta de voltar, Título e Barra de Progresso)
+            // Cabeçalho com botão voltar e barras de progresso
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
               child: Column(
                 children: [
                   Row(
@@ -45,37 +96,38 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // Barra de Progresso (Passo 2 ativo com verde #C6E6B5)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(2),
+                  // Barras de progresso do topo
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFC6E6B5),
-                            borderRadius: BorderRadius.circular(2),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Container(
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFB5E88E), // Verde claro estilo Figma
+                              borderRadius: BorderRadius.circular(2),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 10),
-
-            // Card Branco Inferior
+            // Conteúdo principal em container branco arredondado
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -94,43 +146,48 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       const Text(
                         'Quem vamos conhecer juntos?',
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF8635D0),
+                          color: Color(0xFF5A2E88),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
 
-                      // Campo Nome da Criança
+                      // Campo: Nome da Criança
                       const Text(
                         'Como podemos chamar sua criança?',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF4A4A4A),
+                          color: Color(0xFF2C2C2C),
                         ),
                       ),
                       const SizedBox(height: 8),
                       TextField(
-                        controller: _childNameController,
+                        controller: _nomeCriancaController,
                         decoration: InputDecoration(
                           hintText: '*Nome ou apelido',
-                          hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                          hintStyle: TextStyle(color: Colors.grey.shade400),
+                          filled: true,
+                          fillColor: const Color(0xFFFBF9FD),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
+                          ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
                           ),
                         ),
                       ),
+                      const SizedBox(height: 24),
 
-                      const SizedBox(height: 20),
-
-                      // Campo Data de Nascimento
+                      // Campo: Data de nascimento com Calendário
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: const [
@@ -139,98 +196,141 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF4A4A4A),
+                              color: Color(0xFF2C2C2C),
                             ),
                           ),
                           Text(
                             'Opcional',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF8A8A8A),
+                              color: Color(0xFF7A7A7A),
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      TextField(
-                        controller: _birthDateController,
-                        decoration: InputDecoration(
-                          hintText: 'DD/MM/AAAA',
-                          hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-                          suffixIcon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF8A8A8A), size: 20),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                      GestureDetector(
+                        onTap: () => _abrirCalendario(context),
+                        child: AbsorbPointer(
+                          child: TextField(
+                            controller: _dataNascimentoController,
+                            decoration: InputDecoration(
+                              hintText: 'DD/MM/AAAA',
+                              hintStyle: TextStyle(color: Colors.grey.shade400),
+                              filled: true,
+                              fillColor: const Color(0xFFFBF9FD),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                              suffixIcon: IconButton(
+                                icon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF8635D0), size: 20),
+                                onPressed: () => _abrirCalendario(context),
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: BorderSide(color: Colors.grey.shade200),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: BorderSide(color: Colors.grey.shade200),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                              ),
+                            ),
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 20),
 
-                      // Card de Informações Adicionais (Acordeão)
+                      // Bloco Expansível: Informações adicionais
                       GestureDetector(
                         onTap: () {
                           setState(() {
-                            _isAdditionalInfoExpanded = !_isAdditionalInfoExpanded;
+                            _mostrarInformacoesAdicionais = !_mostrarInformacoesAdicionais;
                           });
                         },
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.blue.shade100, width: 1),
+                            color: const Color(0xFFFBF9FD),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.grey.shade200),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text(
+                                children: [
+                                  const Text(
                                     'Informações adicionais',
                                     style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF8635D0),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF2C2C2C),
                                     ),
                                   ),
-                                  Icon(Icons.keyboard_arrow_down, color: Color(0xFFC6E6B5)),
+                                  Icon(
+                                    _mostrarInformacoesAdicionais
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    color: const Color(0xFF81C784),
+                                  ),
                                 ],
                               ),
                               const SizedBox(height: 4),
                               const Text(
                                 'Você pode preencher agora ou deixar para depois.',
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 12,
                                   color: Color(0xFF7A7A7A),
                                 ),
                               ),
-                              if (_isAdditionalInfoExpanded) ...[
+                              if (_mostrarInformacoesAdicionais) ...[
                                 const SizedBox(height: 12),
-                                const Text(
-                                  'Campos adicionais para preenchimento...',
-                                  style: TextStyle(fontSize: 13, color: Color(0xFF4A4A4A)),
+                                TextField(
+                                  controller: _infoAdicionaisController,
+                                  maxLines: 3,
+                                  decoration: InputDecoration(
+                                    hintText: 'Escreva alguma observação se desejar...',
+                                    hintStyle: TextStyle(color: Colors.grey.shade400),
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    contentPadding: const EdgeInsets.all(12),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: BorderSide(color: Colors.grey.shade300),
+                                    ),
+                                  ),
                                 ),
-                              ]
+                              ],
                             ],
                           ),
                         ),
                       ),
-
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 32),
 
                       // Botão Continuar
                       SizedBox(
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            final nomeCrianca = _nomeCriancaController.text.trim().isEmpty
+                                ? 'Maria'
+                                : _nomeCriancaController.text.trim();
+
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => InicioScreen(
+                                  nomeResponsavel: widget.nomeResponsavel,
+                                  nomeCrianca: nomeCrianca,
+                                  relacaoResponsavel: widget.relacaoResponsavel,
+                                ),
+                              ),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFFE818B), // Cor Coral
                             foregroundColor: Colors.white,
@@ -256,15 +356,15 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 16),
 
+                      // Rodapé informativo
                       const Center(
                         child: Text(
                           'Você poderá editar essas informações depois.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF7A7A7A),
+                            color: Color(0xFF8A8A8A),
                           ),
                         ),
                       ),

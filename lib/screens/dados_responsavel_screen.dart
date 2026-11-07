@@ -9,81 +9,33 @@ class DadosResponsavelScreen extends StatefulWidget {
 }
 
 class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
-  String? _selectedRelation;
   final TextEditingController _nameController = TextEditingController();
+  String _relacaoSelecionada = 'Mãe';
 
-  final List<String> _relations = [
-    'Mãe',
-    'Pai',
-    'Cuidador(a)',
-    'Outro familiar',
-    'Outra relação',
-  ];
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2E6F8), // Fundo lilás suave
+      backgroundColor: const Color(0xFFF2E6F8),
       body: SafeArea(
         child: Column(
           children: [
-            // Cabeçalho (Seta de voltar, Título e Barra de Progresso)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-              child: Column(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                      const Expanded(
-                        child: Text(
-                          'Sobre você',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF8635D0),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 48),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  // Barra de Progresso (Passo 1 ativo com verde #C6E6B5)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFC6E6B5),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                    ],
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    onPressed: () => Navigator.pop(context),
                   ),
                 ],
               ),
             ),
-
-            const SizedBox(height: 10),
-
-            // Card Branco Inferior
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -100,107 +52,79 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Vamos nos conhecer?',
+                        'Sobre você',
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF8635D0),
                         ),
                       ),
-                      const SizedBox(height: 20),
-
-                      // Campo de Nome / Apelido
+                      const SizedBox(height: 6),
                       const Text(
-                        'Como podemos chamar você?',
+                        'Como gostaria de ser chamado(a) no aplicativo?',
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF4A4A4A),
+                          color: Color(0xFF7A7A7A),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 24),
                       TextField(
                         controller: _nameController,
                         decoration: InputDecoration(
-                          hintText: '*Seu nome ou apelido',
-                          hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                          hintText: 'Digite seu nome ou apelido',
+                          hintStyle: TextStyle(color: Colors.grey.shade400),
+                          filled: true,
+                          fillColor: const Color(0xFFF9F5FC),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide.none,
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 24),
-
-                      // Pergunta de Relação
                       const Text(
-                        'Qual é sua relação com a criança?',
+                        'Qual sua relação com a criança?',
                         style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF4A4A4A),
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF2C2C2C),
                         ),
                       ),
                       const SizedBox(height: 12),
-
-                      // Lista de Opções (Rádio Cards)
-                      ..._relations.map((relation) {
-                        bool isSelected = _selectedRelation == relation;
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: isSelected ? const Color(0xFF8635D0) : Colors.blue.shade50,
-                              width: isSelected ? 1.5 : 1,
-                            ),
-                          ),
-                          child: RadioListTile<String>(
-                            title: Text(
-                              relation,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF8635D0),
-                              ),
-                            ),
-                            value: relation,
-                            groupValue: _selectedRelation,
-                            activeColor: const Color(0xFF8635D0),
-                            controlAffinity: ListTileControlAffinity.trailing,
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedRelation = value;
-                              });
-                            },
-                          ),
-                        );
-                      }),
-
-                      const SizedBox(height: 20),
-
-                      // Botão Continuar
+                      _buildRadioOption('Mãe'),
+                      const SizedBox(height: 8),
+                      _buildRadioOption('Pai'),
+                      const SizedBox(height: 8),
+                      _buildRadioOption('Responsável legal'),
+                      const SizedBox(height: 8),
+                      _buildRadioOption('Outro familiar ou cuidador(a)'),
+                      const SizedBox(height: 32),
                       SizedBox(
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
                           onPressed: () {
+                            final nome = _nameController.text.trim().isEmpty
+                                ? 'Visitante'
+                                : _nameController.text.trim();
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const PerfilCriancaScreen(),
+                                builder: (context) => PerfilCriancaScreen(
+                                  nomeResponsavel: nome,
+                                  relacaoResponsavel: _relacaoSelecionada,
+                                ),
                               ),
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFE818B), // Cor Coral
+                            backgroundColor: const Color(0xFFFE818B),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -224,22 +148,61 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
                           ),
                         ),
                       ),
-
-                      const SizedBox(height: 16),
-
-                      const Center(
-                        child: Text(
-                          'Você poderá editar essas informações depois.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF7A7A7A),
-                          ),
-                        ),
-                      ),
                       const SizedBox(height: 20),
                     ],
                   ),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRadioOption(String titulo) {
+    final bool selecionado = _relacaoSelecionada == titulo;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _relacaoSelecionada = titulo;
+        });
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: selecionado ? const Color(0xFFF2E6F8).withOpacity(0.5) : const Color(0xFFF9F5FC),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selecionado ? const Color(0xFF8635D0) : Colors.transparent,
+            width: 1.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              height: 20,
+              width: 20,
+              child: Radio<String>(
+                value: titulo,
+                groupValue: _relacaoSelecionada,
+                activeColor: const Color(0xFF8635D0),
+                onChanged: (String? value) {
+                  if (value != null) {
+                    setState(() {
+                      _relacaoSelecionada = value;
+                    });
+                  }
+                },
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              titulo,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: selecionado ? FontWeight.bold : FontWeight.normal,
+                color: const Color(0xFF2C2C2C),
               ),
             ),
           ],
