@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'dados_responsavel_screen.dart'; // <--- Importa a próxima tela do fluxo
+import '02_dados_responsavel_screen.dart'; // <--- Importa a próxima tela do fluxo
 
 class WelcomeNewScreen extends StatelessWidget {
   const WelcomeNewScreen({super.key});

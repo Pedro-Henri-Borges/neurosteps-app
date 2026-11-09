@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^6.1.0   # <--- Adiciona esta linha
+  google_fonts: ^6.1.0
 
 dev_dependencies:
   flutter_test:
@@ -21,3 +21,9 @@ flutter:
   assets:
     - assets/nuvens.png
     - assets/ilustracao_pe.png
+    - assets/icone_pe.png
+    - assets/pegada_jornada.png
+    - assets/icone_inicio.png
+    - assets/icone_busca.png
+    - assets/icone_perfil.png
+    - assets/botao_adicionar.png

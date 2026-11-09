@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'inicio_screen.dart'; // <--- Importa a tela inicial
+import '05_inicio_screen.dart'; // <--- Importa a tela inicial
 
 class ProtecaoAcessoScreen extends StatefulWidget {
   final String nomeResponsavel;

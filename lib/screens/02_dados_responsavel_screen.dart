@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'perfil_crianca_screen.dart';
+import '03_perfil_crianca_screen.dart';
 
 class DadosResponsavelScreen extends StatefulWidget {
   const DadosResponsavelScreen({super.key});

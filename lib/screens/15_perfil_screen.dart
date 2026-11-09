@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
-import 'inicio_screen.dart';
-import 'jornada_screen.dart';
-import 'descobertas_screen.dart';
+import '05_inicio_screen.dart';
+import '06_jornada_screen.dart';
+import '12_descobertas_screen.dart';
+import '10_registrar_descoberta_screen.dart';
+import '16_editar_dados_responsavel_screen.dart';
+import '17_editar_perfil_crianca_screen.dart';
+import '18_privacidade_seguranca_screen.dart';
+import '20_notificacoes_screen.dart';
 
 class PerfilScreen extends StatefulWidget {
   final String nomeResponsavel;
   final String nomeCrianca;
-  final String relacaoResponsavel; // Parâmetro que faltava receber
+  final String relacaoResponsavel;
 
   const PerfilScreen({
     super.key,
@@ -20,7 +25,96 @@ class PerfilScreen extends StatefulWidget {
 }
 
 class _PerfilScreenState extends State<PerfilScreen> {
-  int _currentIndex = 3; // Aba Perfil ativa
+  int _currentIndex = 3;
+
+  late String _nomeResponsavel;
+  late String _nomeCrianca;
+  late String _relacaoResponsavel;
+
+  @override
+  void initState() {
+    super.initState();
+    _nomeResponsavel = widget.nomeResponsavel;
+    _nomeCrianca = widget.nomeCrianca;
+    _relacaoResponsavel = widget.relacaoResponsavel;
+  }
+
+  void _abrirRegistrarDescoberta() {
+    Navigator.push(
+      context,
+      PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => RegistrarDescobertaScreen(
+          nomeResponsavel: _nomeResponsavel,
+          nomeCrianca: _nomeCrianca,
+          relacaoResponsavel: _relacaoResponsavel,
+          tituloMissao: 'Nova Descoberta',
+        ),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(0.0, 1.0);
+          const end = Offset.zero;
+          const curve = Curves.easeInOutCubic;
+          var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+          var offsetAnimation = animation.drive(tween);
+          return SlideTransition(position: offsetAnimation, child: child);
+        },
+        transitionDuration: const Duration(milliseconds: 350),
+        reverseTransitionDuration: const Duration(milliseconds: 300),
+      ),
+    );
+  }
+
+  Future<void> _abrirEditarDadosResponsavel() async {
+    final resultado = await Navigator.push<Map<String, String>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditarDadosResponsavelScreen(
+          nomeResponsavel: _nomeResponsavel,
+          nomeCrianca: _nomeCrianca,
+          relacaoResponsavel: _relacaoResponsavel,
+        ),
+      ),
+    );
+    if (resultado != null) {
+      setState(() {
+        _nomeResponsavel = resultado['nomeResponsavel'] ?? _nomeResponsavel;
+        _relacaoResponsavel = resultado['relacaoResponsavel'] ?? _relacaoResponsavel;
+      });
+    }
+  }
+
+  Future<void> _abrirEditarPerfilCrianca() async {
+    final resultado = await Navigator.push<Map<String, String>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditarPerfilCriancaScreen(
+          nomeCrianca: _nomeCrianca,
+        ),
+      ),
+    );
+    if (resultado != null) {
+      setState(() {
+        _nomeCrianca = resultado['nomeCrianca'] ?? _nomeCrianca;
+      });
+    }
+  }
+
+  void _abrirPrivacidadeSeguranca() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const PrivacidadeSegurancaScreen(),
+      ),
+    );
+  }
+
+  void _abrirNotificacoes() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const NotificacoesScreen(),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +192,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                                   Row(
                                     children: [
                                       Text(
-                                        widget.nomeResponsavel,
+                                        _nomeResponsavel,
                                         style: const TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
@@ -125,7 +219,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '${widget.relacaoResponsavel} de ${widget.nomeCrianca}',
+                                    '$_relacaoResponsavel de $_nomeCrianca',
                                     style: const TextStyle(
                                       fontSize: 13,
                                       color: Color(0xFF7A7A7A),
@@ -154,7 +248,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconBgColor: const Color(0xFFE0F7FA),
                         titulo: 'Dados do responsável',
                         subtitulo: 'Edite seu nome e sua relação com a criança.',
-                        onTap: () {},
+                        onTap: _abrirEditarDadosResponsavel,
                       ),
                       const SizedBox(height: 12),
                       _buildConfigItem(
@@ -162,8 +256,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconColor: const Color(0xFFFF8A65),
                         iconBgColor: const Color(0xFFFFEBEE),
                         titulo: 'Perfil da criança',
-                        subtitulo: 'Consulte e edite as informações de ${widget.nomeCrianca}.',
-                        onTap: () {},
+                        subtitulo: 'Consulte e edite as informações de $_nomeCrianca.',
+                        onTap: _abrirEditarPerfilCrianca,
                       ),
                       const SizedBox(height: 24),
                       const Text(
@@ -182,7 +276,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconBgColor: const Color(0xFFE0F7FA),
                         titulo: 'Privacidade e segurança',
                         subtitulo: 'Configure o bloqueio de acesso e consulte os cuidados com seus dados.',
-                        onTap: () {},
+                        onTap: _abrirPrivacidadeSeguranca,
                       ),
                       const SizedBox(height: 12),
                       _buildConfigItem(
@@ -191,7 +285,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconBgColor: const Color(0xFFFFF9C4),
                         titulo: 'Notificações',
                         subtitulo: 'Escolha se e quando deseja receber lembretes.',
-                        onTap: () {},
+                        onTap: _abrirNotificacoes,
                       ),
                       const SizedBox(height: 28),
                       Row(
@@ -248,9 +342,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => InicioScreen(
-                          nomeResponsavel: widget.nomeResponsavel,
-                          nomeCrianca: widget.nomeCrianca,
-                          relacaoResponsavel: widget.relacaoResponsavel,
+                          nomeResponsavel: _nomeResponsavel,
+                          nomeCrianca: _nomeCrianca,
+                          relacaoResponsavel: _relacaoResponsavel,
                         ),
                       ),
                     );
@@ -265,16 +359,16 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => JornadaScreen(
-                          nomeResponsavel: widget.nomeResponsavel,
-                          nomeCrianca: widget.nomeCrianca,
-                          relacaoResponsavel: widget.relacaoResponsavel,
+                          nomeResponsavel: _nomeResponsavel,
+                          nomeCrianca: _nomeCrianca,
+                          relacaoResponsavel: _relacaoResponsavel,
                         ),
                       ),
                     );
                   },
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: _abrirRegistrarDescoberta,
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -314,9 +408,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => DescobertasScreen(
-                          nomeResponsavel: widget.nomeResponsavel,
-                          nomeCrianca: widget.nomeCrianca,
-                          relacaoResponsavel: widget.relacaoResponsavel,
+                          nomeResponsavel: _nomeResponsavel,
+                          nomeCrianca: _nomeCrianca,
+                          relacaoResponsavel: _relacaoResponsavel,
                         ),
                       ),
                     );

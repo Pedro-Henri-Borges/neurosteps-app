@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'inicio_screen.dart';
-import 'descobertas_screen.dart';
-import 'perfil_screen.dart';
+import '../app_state.dart';
+import '05_inicio_screen.dart';
+import '12_descobertas_screen.dart';
+import '15_perfil_screen.dart';
+import '10_registrar_descoberta_screen.dart';
 
 class JornadaScreen extends StatefulWidget {
   final String nomeResponsavel;
@@ -20,59 +22,83 @@ class JornadaScreen extends StatefulWidget {
 }
 
 class _JornadaScreenState extends State<JornadaScreen> {
-  int _currentIndex = 1; // Aba Jornada ativa
+  int _currentIndex = 1;
 
-  final _etapas = [
-    {
-      'numero': '7',
-      'titulo': 'Conquistas',
-      'descricao': 'Reúna pequenas descobertas e momentos que deseja celebrar.',
-      'cor': const Color(0xFF26A69A),
-      'progresso': 0.0,
-    },
-    {
-      'numero': '6',
-      'titulo': 'Interação',
-      'descricao': 'Explore como ela participa de brincadeiras e se relaciona com outras pessoas.',
-      'cor': const Color(0xFFE57373),
-      'progresso': 0.0,
-    },
-    {
-      'numero': '5',
-      'titulo': 'Regulação',
-      'descricao': 'Observe situações e recursos que ajudam a encontrar conforto.',
-      'cor': const Color(0xFFFF8A65),
-      'progresso': 0.0,
-    },
-    {
-      'numero': '4',
-      'titulo': 'Rotina',
-      'descricao': 'Conheça hábitos, transições e momentos do dia.',
-      'cor': const Color(0xFF81C784),
-      'progresso': 0.0,
-    },
-    {
-      'numero': '3',
-      'titulo': 'Sensibilidade',
-      'descricao': 'Perceba como sons, luzes, texturas e outros estímulos são vivenciados.',
-      'cor': const Color(0xFFFFB300),
-      'progresso': 0.25,
-    },
-    {
-      'numero': '2',
-      'titulo': 'Comunicação',
-      'descricao': 'Observe como ela expressa sentimentos e necessidades.',
-      'cor': const Color(0xFF00ACC1),
-      'progresso': 0.2,
-    },
-    {
-      'numero': '1',
-      'titulo': 'Conhecendo a Criança',
-      'descricao': 'Observe interesses, escolhas e preferências do cotidiano.',
-      'cor': const Color(0xFFFE818B),
-      'progresso': 0.2,
-    },
-  ];
+  List<Map<String, dynamic>> get _etapas => [
+        {
+          'numero': '7',
+          'titulo': 'Conquistas',
+          'descricao': 'Reúna pequenas descobertas e momentos que deseja celebrar.',
+          'cor': const Color(0xFF26A69A),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '6',
+          'titulo': 'Interação',
+          'descricao': 'Explore como ela participa de brincadeiras e se relaciona com outras pessoas.',
+          'cor': const Color(0xFFE57373),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '5',
+          'titulo': 'Regulação',
+          'descricao': 'Observe situações e recursos que ajudam a encontrar conforto.',
+          'cor': const Color(0xFFFF8A65),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '4',
+          'titulo': 'Rotina',
+          'descricao': 'Conheça hábitos, transições e momentos do dia.',
+          'cor': const Color(0xFF81C784),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '3',
+          'titulo': 'Sensibilidade',
+          'descricao': 'Perceba como sons, luzes, texturas e outros estímulos são vivenciados.',
+          'cor': const Color(0xFFFFB300),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '2',
+          'titulo': 'Comunicação',
+          'descricao': 'Observe como ela expressa sentimentos e necessidades.',
+          'cor': const Color(0xFF00ACC1),
+          'progresso': 0.0,
+        },
+        {
+          'numero': '1',
+          'titulo': 'Conhecendo a Criança',
+          'descricao': 'Observe interesses, escolhas e preferências do cotidiano.',
+          'cor': const Color(0xFFFE818B),
+          'progresso': AppState.instancia.progressoEtapa1,
+        },
+      ];
+
+  void _abrirRegistrarDescoberta() {
+    Navigator.push(
+      context,
+      PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => RegistrarDescobertaScreen(
+          nomeResponsavel: widget.nomeResponsavel,
+          nomeCrianca: widget.nomeCrianca,
+          relacaoResponsavel: widget.relacaoResponsavel,
+          tituloMissao: 'Jornada de Descoberta',
+        ),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(0.0, 1.0);
+          const end = Offset.zero;
+          const curve = Curves.easeInOutCubic;
+          var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+          var offsetAnimation = animation.drive(tween);
+          return SlideTransition(position: offsetAnimation, child: child);
+        },
+        transitionDuration: const Duration(milliseconds: 350),
+        reverseTransitionDuration: const Duration(milliseconds: 300),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -176,100 +202,108 @@ class _JornadaScreenState extends State<JornadaScreen> {
                             ),
                           ),
                           const SizedBox(height: 24),
-                          ..._etapas.map((etapa) {
-                            final int index = _etapas.indexOf(etapa);
-                            final bool isEven = index % 2 == 0;
-                            final String numero = etapa['numero'] as String;
-                            final String titulo = etapa['titulo'] as String;
-                            final String descricao = etapa['descricao'] as String;
-                            final Color cor = etapa['cor'] as Color;
-                            final double progresso = etapa['progresso'] as double;
+                          AnimatedBuilder(
+                            animation: AppState.instancia,
+                            builder: (context, _) {
+                              final etapas = _etapas;
+                              return Column(
+                                children: etapas.map((etapa) {
+                                  final int index = etapas.indexOf(etapa);
+                                  final bool isEven = index % 2 == 0;
+                                  final String numero = etapa['numero'] as String;
+                                  final String titulo = etapa['titulo'] as String;
+                                  final String descricao = etapa['descricao'] as String;
+                                  final Color cor = etapa['cor'] as Color;
+                                  final double progresso = etapa['progresso'] as double;
 
-                            final circleWidget = Container(
-                              width: 52,
-                              height: 52,
-                              decoration: BoxDecoration(
-                                color: cor,
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: cor.withOpacity(0.3),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 3),
-                                  ),
-                                ],
-                              ),
-                              child: Center(
-                                child: Text(
-                                  numero,
-                                  style: const TextStyle(
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            );
-
-                            final textCardWidget = Expanded(
-                              child: Container(
-                                padding: const EdgeInsets.all(14),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: Colors.grey.shade200, width: 1),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.02),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
+                                  final circleWidget = Container(
+                                    width: 52,
+                                    height: 52,
+                                    decoration: BoxDecoration(
+                                      color: cor,
+                                      shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: cor.withOpacity(0.3),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      titulo,
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: Color(0xFF8635D0),
+                                    child: Center(
+                                      child: Text(
+                                        numero,
+                                        style: const TextStyle(
+                                          fontSize: 22,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      descricao,
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        color: Color(0xFF7A7A7A),
-                                        height: 1.25,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
-                                      child: LinearProgressIndicator(
-                                        value: progresso,
-                                        backgroundColor: Colors.grey.shade200,
-                                        valueColor: AlwaysStoppedAnimation<Color>(cor),
-                                        minHeight: 4,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
+                                  );
 
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 20.0),
-                              child: Row(
-                                children: isEven
-                                    ? [circleWidget, const SizedBox(width: 16), textCardWidget]
-                                    : [textCardWidget, const SizedBox(width: 16), circleWidget],
-                              ),
-                            );
-                          }),
+                                  final textCardWidget = Expanded(
+                                    child: Container(
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(color: Colors.grey.shade200, width: 1),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.02),
+                                            blurRadius: 6,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            titulo,
+                                            style: const TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.bold,
+                                              color: Color(0xFF8635D0),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            descricao,
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: Color(0xFF7A7A7A),
+                                              height: 1.25,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(4),
+                                            child: LinearProgressIndicator(
+                                              value: progresso,
+                                              backgroundColor: Colors.grey.shade200,
+                                              valueColor: AlwaysStoppedAnimation<Color>(cor),
+                                              minHeight: 4,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 20.0),
+                                    child: Row(
+                                      children: isEven
+                                          ? [circleWidget, const SizedBox(width: 16), textCardWidget]
+                                          : [textCardWidget, const SizedBox(width: 16), circleWidget],
+                                    ),
+                                  );
+                                }).toList(),
+                              );
+                            },
+                          ),
                           const SizedBox(height: 30),
                         ],
                       ),
@@ -326,7 +360,7 @@ class _JornadaScreenState extends State<JornadaScreen> {
                   onTap: () => setState(() => _currentIndex = 1),
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: _abrirRegistrarDescoberta,
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
