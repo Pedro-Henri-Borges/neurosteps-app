@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '10_registrar_descoberta_screen.dart';
 
 class PassoAPassoMissaoScreen extends StatelessWidget {
@@ -17,11 +18,25 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final desenho = tituloMissao == 'Meu desenho favorito';
+    final orientacao = switch (tituloMissao) {
+      'Atividades favoritas' => 'Observe por qual atividade a criança começa, o que repete e quando decide parar.',
+      'Brincadeiras e descobertas' => 'Observe quais brinquedos ou materiais a criança escolhe e como decide usá-los.',
+      'O que desperta curiosidade' => 'Perceba para onde a criança dirige o olhar, o que explora ou sobre o que faz perguntas.',
+      'Interesses do cotidiano' => 'Observe objetos e situações que atraem a atenção da criança em momentos diferentes da rotina.',
+      _ => 'Perceba quais temas, cores e materiais despertam o interesse da criança durante o desenho.',
+    };
     final passos = [
-      'Ofereça papel e materiais de desenho, se ela demonstrar interesse.',
-      'Deixe que ela escolha livremente o que deseja desenhar ou mostrar.',
-      'Observe os temas, as cores e os gestos que chamam a atenção.',
-      'Registre o que percebeu. Fotografar o desenho é opcional.',
+      if (desenho)
+        'Ofereça papel e materiais de desenho, se a criança demonstrar interesse.'
+      else
+        'Escolha um momento espontâneo da rotina, sem direcionar a escolha da criança.',
+      if (desenho)
+        'Deixe que a criança escolha o que deseja desenhar ou mostrar.'
+      else
+        'Dê tempo e espaço para que a criança participe como preferir.',
+      orientacao,
+      'Registre o que aconteceu, onde aconteceu e como a criança indicou suas preferências.',
     ];
 
     return Scaffold(
@@ -30,11 +45,17 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -80,7 +101,10 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border: Border.all(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.02),
@@ -91,7 +115,7 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
+                          children: [
                             Text(
                               'O que observar?',
                               style: TextStyle(
@@ -102,7 +126,7 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 6),
                             Text(
-                              'Perceba quais temas, cores e materiais despertam o interesse dela durante o desenho.',
+                              orientacao,
                               style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF7A7A7A),
@@ -171,10 +195,16 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
 
                       // Nota lateral
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
                           border: Border(
-                            left: BorderSide(color: const Color(0xFF81C784), width: 3),
+                            left: BorderSide(
+                              color: const Color(0xFF81C784),
+                              width: 3,
+                            ),
                           ),
                         ),
                         child: const Text(
@@ -219,7 +249,10 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                             children: [
                               Text(
                                 'Registrar descoberta',
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               SizedBox(width: 8),
                               Icon(Icons.arrow_forward, size: 18),
@@ -234,7 +267,10 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                         child: OutlinedButton(
                           onPressed: () => Navigator.pop(context),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFFFE818B), width: 1.2),
+                            side: const BorderSide(
+                              color: Color(0xFFFE818B),
+                              width: 1.2,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(26),
                             ),

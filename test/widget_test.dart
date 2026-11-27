@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:neurostaps/app_state.dart';
 import 'package:neurostaps/main.dart';
 import 'package:neurostaps/conta_local.dart';
+import 'package:neurostaps/screens/06_jornada_screen.dart';
 
 void main() {
   testWidgets('Exibe a tela inicial do NeuroSteps', (tester) async {
@@ -26,6 +27,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('E-mail'), findsOneWidget);
     expect(find.text('Senha'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Abre missão da Jornada e impede registro vazio', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 750));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      const MaterialApp(home: JornadaScreen(nomeResponsavel: 'Pessoa Teste')),
+    );
+    final primeiraEtapa = find.text('Conhecendo a Criança');
+    expect(primeiraEtapa.hitTestable(), findsOneWidget);
+    final etapa = find.text('Conquistas');
+    expect(
+      tester.getTopLeft(primeiraEtapa).dy,
+      lessThan(tester.getTopLeft(etapa).dy),
+    );
+    await tester.ensureVisible(etapa);
+    await tester.tap(etapa);
+    await tester.pumpAndSettle();
+    expect(find.text('Celebre um pequeno avanço'), findsOneWidget);
+    await tester.tap(find.text('Registrar descoberta'));
+    await tester.pumpAndSettle();
+
+    final salvar = find.text('Salvar descoberta');
+    await tester.ensureVisible(salvar);
+    await tester.tap(salvar);
+    await tester.pump();
+    expect(
+      find.text('Escreva uma observação ou adicione uma mídia.'),
+      findsOneWidget,
+    );
+    expect(find.text('Sua descoberta foi salva'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

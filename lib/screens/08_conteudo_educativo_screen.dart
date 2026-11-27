@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '09_passo_a_passo_missao_screen.dart';
 
 class ConteudoEducativoScreen extends StatelessWidget {
@@ -41,11 +42,17 @@ class ConteudoEducativoScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -74,7 +81,11 @@ class ConteudoEducativoScreen extends StatelessWidget {
                           color: const Color(0xFFF2E6F8),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.bookmark_border, color: Color(0xFF8635D0), size: 20),
+                        child: const Icon(
+                          Icons.bookmark_border,
+                          color: Color(0xFF8635D0),
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(height: 16),
 
@@ -152,7 +163,10 @@ class ConteudoEducativoScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFFFAF7FC),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border: Border.all(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,10 +191,12 @@ class ConteudoEducativoScreen extends StatelessWidget {
                                   const TextSpan(text: 'Na missão '),
                                   TextSpan(
                                     text: tituloMissao,
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                   const TextSpan(
-                                    text: ', você poderá acompanhar as escolhas durante um desenho livre.',
+                                    text: ', você poderá acompanhar as escolhas da criança em uma atividade do cotidiano.',
                                   ),
                                 ],
                               ),
@@ -194,12 +210,14 @@ class ConteudoEducativoScreen extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => PassoAPassoMissaoScreen(
-                                        nomeResponsavel: nomeResponsavel,
-                                        nomeCrianca: nomeCrianca,
-                                        relacaoResponsavel: relacaoResponsavel,
-                                        tituloMissao: tituloMissao,
-                                      ),
+                                      builder: (context) =>
+                                          PassoAPassoMissaoScreen(
+                                            nomeResponsavel: nomeResponsavel,
+                                            nomeCrianca: nomeCrianca,
+                                            relacaoResponsavel:
+                                                relacaoResponsavel,
+                                            tituloMissao: tituloMissao,
+                                          ),
                                     ),
                                   );
                                 },
@@ -216,7 +234,10 @@ class ConteudoEducativoScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Ir para a missão',
-                                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                     SizedBox(width: 6),
                                     Icon(Icons.arrow_forward, size: 16),
@@ -231,7 +252,10 @@ class ConteudoEducativoScreen extends StatelessWidget {
                               child: OutlinedButton(
                                 onPressed: () => Navigator.pop(context),
                                 style: OutlinedButton.styleFrom(
-                                  side: const BorderSide(color: Color(0xFF8635D0), width: 1),
+                                  side: const BorderSide(
+                                    color: Color(0xFF8635D0),
+                                    width: 1,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(24),
                                   ),
@@ -255,7 +279,10 @@ class ConteudoEducativoScreen extends StatelessWidget {
                         child: Text(
                           'Este conteúdo é educativo e não substitui orientação profissional.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 11, color: Color(0xFF8A8A8A)),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF8A8A8A),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 20),
