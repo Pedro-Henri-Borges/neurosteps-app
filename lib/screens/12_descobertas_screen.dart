@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_state.dart';
 import '05_inicio_screen.dart';
 import '06_jornada_screen.dart';
@@ -34,6 +35,7 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
           nomeCrianca: widget.nomeCrianca,
           relacaoResponsavel: widget.relacaoResponsavel,
           tituloMissao: 'Nova Descoberta',
+          etapaDescricao: 'Registro livre',
         ),
       ),
     );
@@ -100,11 +102,17 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () {
                       Navigator.pushReplacement(
                         context,
@@ -146,9 +154,12 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                 child: AnimatedBuilder(
                   animation: AppState.instancia,
                   builder: (context, _) {
-                    final totalDescobertas = AppState.instancia.totalDescobertas;
-                    final contagemCategorias = AppState.instancia.contagemPorCategoria;
-                    final ultimaDescoberta = AppState.instancia.ultimaDescoberta;
+                    final totalDescobertas =
+                        AppState.instancia.totalDescobertas;
+                    final contagemCategorias =
+                        AppState.instancia.contagemPorCategoria;
+                    final ultimaDescoberta =
+                        AppState.instancia.ultimaDescoberta;
 
                     return SingleChildScrollView(
                       padding: const EdgeInsets.all(24.0),
@@ -173,7 +184,10 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                           ),
                           const SizedBox(height: 12),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
                               border: Border.all(color: Colors.grey.shade300),
                               borderRadius: BorderRadius.circular(20),
@@ -181,7 +195,11 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.book_outlined, size: 16, color: Color(0xFF8635D0)),
+                                const Icon(
+                                  Icons.book_outlined,
+                                  size: 16,
+                                  color: Color(0xFF8635D0),
+                                ),
                                 const SizedBox(width: 8),
                                 Text(
                                   '$totalDescobertas descoberta${totalDescobertas == 1 ? '' : 's'} registrada${totalDescobertas == 1 ? '' : 's'}',
@@ -207,12 +225,13 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                           GridView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
-                              childAspectRatio: 1.5,
-                            ),
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                  childAspectRatio: 1.5,
+                                ),
                             itemCount: categoriasDef.length,
                             itemBuilder: (context, index) {
                               final cat = categoriasDef[index];
@@ -231,7 +250,8 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Icon(icone, color: corTexto, size: 24),
@@ -269,11 +289,16 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.emoji_events_outlined, color: Color(0xFF8635D0), size: 28),
+                                  const Icon(
+                                    Icons.emoji_events_outlined,
+                                    color: Color(0xFF8635D0),
+                                    size: 28,
+                                  ),
                                   const SizedBox(width: 14),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         const Text(
                                           'Conquistas',
@@ -294,7 +319,10 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                       ],
                                     ),
                                   ),
-                                  const Icon(Icons.chevron_right, color: Color(0xFF8635D0)),
+                                  const Icon(
+                                    Icons.chevron_right,
+                                    color: Color(0xFF8635D0),
+                                  ),
                                 ],
                               ),
                             ),
@@ -315,7 +343,10 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: Colors.grey.shade200, width: 1),
+                                border: Border.all(
+                                  color: Colors.grey.shade200,
+                                  width: 1,
+                                ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withOpacity(0.02),
@@ -328,16 +359,23 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFE0F7FA),
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
                                         ),
                                         child: Text(
-                                          ultimaDescoberta['categoria'] ?? 'Interesses',
+                                          ultimaDescoberta['categoria'] ??
+                                              'Interesses',
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.bold,
@@ -346,19 +384,27 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                         ),
                                       ),
                                       Text(
-                                        ultimaDescoberta['data'] ?? '27/10/2026',
-                                        style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                                        ultimaDescoberta['data'] ??
+                                            'Data indisponível',
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          color: Color(0xFF7A7A7A),
+                                        ),
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
                                     'Missão: ${ultimaDescoberta['missao'] ?? 'Atividade'}',
-                                    style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF7A7A7A),
+                                    ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    ultimaDescoberta['titulo'] ?? 'Descoberta registrada',
+                                    ultimaDescoberta['titulo'] ??
+                                        'Descoberta registrada',
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
@@ -369,9 +415,13 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE8F5E9).withOpacity(0.5),
+                                      color: const Color(0xFFE8F5E9)
+                                          .withOpacity(0.5),
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: const Color(0xFF81C784).withOpacity(0.4)),
+                                      border: Border.all(
+                                        color: const Color(0xFF81C784)
+                                            .withOpacity(0.4),
+                                      ),
                                     ),
                                     child: Text(
                                       '“${ultimaDescoberta['descricao'] ?? ''}”',
@@ -484,7 +534,11 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
                                 color: Color(0xFFFE818B),
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.add, color: Colors.white, size: 24),
+                              child: const Icon(
+                                Icons.add,
+                                color: Colors.white,
+                                size: 24,
+                              ),
                             );
                           },
                         ),
@@ -529,27 +583,36 @@ class _DescobertasScreenState extends State<DescobertasScreen> {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final color = isSelected ? const Color(0xFF8635D0) : const Color(0xFF8A8A8A);
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _IconePng(asset: asset, color: color, size: 22),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: color,
+    final color = isSelected
+        ? const Color(0xFF8635D0)
+        : const Color(0xFF8A8A8A);
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _IconePng(asset: asset, color: color, size: 22),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -561,11 +624,7 @@ class _IconePng extends StatelessWidget {
   final Color color;
   final double size;
 
-  const _IconePng({
-    required this.asset,
-    required this.color,
-    this.size = 24,
-  });
+  const _IconePng({required this.asset, required this.color, this.size = 24});
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_state.dart';
 import '10_registrar_descoberta_screen.dart';
 import '14_detalhe_descoberta_screen.dart';
@@ -54,11 +55,17 @@ class CategoriaDetalheScreen extends StatelessWidget {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 12.0,
+                  ),
                   child: Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: Color(0xFF8635D0),
+                        ),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ],
@@ -133,7 +140,9 @@ class CategoriaDetalheScreen extends StatelessWidget {
                           const SizedBox(height: 16),
                           descobertasFiltradas.isEmpty
                               ? Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 40.0),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 40.0,
+                                  ),
                                   child: Center(
                                     child: Text(
                                       'Nenhuma descoberta registrada em $categoria ainda.',
@@ -156,61 +165,111 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) => DetalheDescobertaScreen(
-                                              nomeCrianca: nomeCrianca,
-                                              categoria: d['categoria'] ?? categoria,
-                                              data: d['data'] ?? '27/10/2026',
-                                              horario: d['horario'] ?? '10:00',
-                                              titulo: d['titulo'] ?? 'Descoberta registrada',
-                                              missao: d['missao'] ?? 'Atividade',
-                                              etapaDescricao: d['etapaDescricao'] ?? 'Etapa 1: Conhecendo a Criança',
-                                              descricao: d['descricao'] ?? '',
-                                            ),
+                                            builder: (context) =>
+                                                DetalheDescobertaScreen(
+                                                  nomeCrianca: nomeCrianca,
+                                                  categoria:
+                                                      d['categoria'] ??
+                                                      categoria,
+                                                  data:
+                                                      d['data'] ??
+                                                      'Data indisponível',
+                                                  horario: d['horario'] ?? '',
+                                                  titulo:
+                                                      d['titulo'] ??
+                                                      'Descoberta registrada',
+                                                  missao:
+                                                      d['missao'] ??
+                                                      'Atividade',
+                                                  etapaDescricao:
+                                                      d['etapaDescricao'] ?? 'Etapa 1: Conhecendo a Criança',
+                                                  descricao:
+                                                      d['descricao'] ?? '',
+                                                  midias:
+                                                      (d['midias'] as Map?)
+                                                          ?.cast<
+                                                            String,
+                                                            String
+                                                          >() ??
+                                                      const {},
+                                                ),
                                           ),
                                         );
                                       },
                                       child: Container(
-                                        margin: const EdgeInsets.only(bottom: 16),
+                                        margin: const EdgeInsets.only(
+                                          bottom: 16,
+                                        ),
                                         padding: const EdgeInsets.all(16),
                                         decoration: BoxDecoration(
                                           color: Colors.white,
-                                          borderRadius: BorderRadius.circular(20),
-                                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                          border: Border.all(
+                                            color: Colors.grey.shade200,
+                                            width: 1,
+                                          ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(0.02),
+                                              color: Colors.black.withOpacity(
+                                                0.02,
+                                              ),
                                               blurRadius: 8,
                                               offset: const Offset(0, 3),
                                             ),
                                           ],
                                         ),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               children: [
                                                 Row(
                                                   children: [
-                                                    const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF7A7A7A)),
+                                                    const Icon(
+                                                      Icons
+                                                          .calendar_today_outlined,
+                                                      size: 14,
+                                                      color: Color(0xFF7A7A7A),
+                                                    ),
                                                     const SizedBox(width: 6),
                                                     Text(
-                                                      '${d['data'] ?? '27/10/2026'} às ${d['horario'] ?? '10:00'}',
-                                                      style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                                                      '${d['data'] ?? 'Data indisponível'} às ${d['horario'] ?? ''}',
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: Color(
+                                                          0xFF7A7A7A,
+                                                        ),
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
                                                 Container(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 4,
+                                                      ),
                                                   decoration: BoxDecoration(
-                                                    color: const Color(0xFFE0F7FA),
-                                                    borderRadius: BorderRadius.circular(10),
+                                                    color: const Color(
+                                                      0xFFE0F7FA,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
                                                   ),
                                                   child: Text(
                                                     d['missao'] ?? 'Atividade',
                                                     style: const TextStyle(
                                                       fontSize: 11,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                       color: Color(0xFF00ACC1),
                                                     ),
                                                   ),
@@ -219,7 +278,8 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                             ),
                                             const SizedBox(height: 10),
                                             Text(
-                                              d['titulo'] ?? 'Descoberta registrada',
+                                              d['titulo'] ??
+                                                  'Descoberta registrada',
                                               style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
@@ -230,9 +290,14 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                             Container(
                                               padding: const EdgeInsets.all(12),
                                               decoration: BoxDecoration(
-                                                color: const Color(0xFFE8F5E9).withOpacity(0.5),
-                                                borderRadius: BorderRadius.circular(12),
-                                                border: Border.all(color: const Color(0xFF81C784).withOpacity(0.4)),
+                                                color: const Color(0xFFE8F5E9)
+                                                    .withOpacity(0.5),
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                border: Border.all(
+                                                  color: const Color(0xFF81C784)
+                                                      .withOpacity(0.4),
+                                                ),
                                               ),
                                               child: Text(
                                                 '“${d['descricao'] ?? ''}”',
@@ -246,7 +311,8 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                             ),
                                             const SizedBox(height: 14),
                                             const Row(
-                                              mainAxisAlignment: MainAxisAlignment.end,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
                                               children: [
                                                 Text(
                                                   'Ver detalhes',
@@ -257,7 +323,11 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                                   ),
                                                 ),
                                                 SizedBox(width: 4),
-                                                Icon(Icons.chevron_right, size: 18, color: Color(0xFFFE818B)),
+                                                Icon(
+                                                  Icons.chevron_right,
+                                                  size: 18,
+                                                  color: Color(0xFFFE818B),
+                                                ),
                                               ],
                                             ),
                                           ],
@@ -273,7 +343,10 @@ class CategoriaDetalheScreen extends StatelessWidget {
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: const Color(0xFFFE818B),
-                                side: const BorderSide(color: Color(0xFFFE818B), width: 1.5),
+                                side: const BorderSide(
+                                  color: Color(0xFFFE818B),
+                                  width: 1.5,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(26),
                                 ),
@@ -282,23 +355,34 @@ class CategoriaDetalheScreen extends StatelessWidget {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => RegistrarDescobertaScreen(
-                                      nomeResponsavel: nomeResponsavel,
-                                      nomeCrianca: nomeCrianca,
-                                      relacaoResponsavel: relacaoResponsavel,
-                                      tituloMissao: 'Nova Descoberta em $categoria',
-                                    ),
+                                    builder: (context) =>
+                                        RegistrarDescobertaScreen(
+                                          nomeResponsavel: nomeResponsavel,
+                                          nomeCrianca: nomeCrianca,
+                                          relacaoResponsavel:
+                                              relacaoResponsavel,
+                                          tituloMissao: 'Nova descoberta',
+                                          categoriaInicial: categoria,
+                                          etapaDescricao: 'Registro livre',
+                                        ),
                                   ),
                                 );
                               },
                               child: const Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.add, size: 18, color: Color(0xFFFE818B)),
+                                  Icon(
+                                    Icons.add,
+                                    size: 18,
+                                    color: Color(0xFFFE818B),
+                                  ),
                                   SizedBox(width: 8),
                                   Text(
                                     'Registrar descoberta',
-                                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ],
                               ),

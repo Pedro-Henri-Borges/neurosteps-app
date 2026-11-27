@@ -1,186 +1,158 @@
 import 'package:flutter/material.dart';
-import '02_dados_responsavel_screen.dart'; // <--- Importa a próxima tela do fluxo
+
+import '../app_state.dart';
+import 'conta_local_screen.dart';
 
 class WelcomeNewScreen extends StatelessWidget {
   const WelcomeNewScreen({super.key});
 
+  static const _lilas = Color(0xFFF2E6F8);
+  static const _roxo = Color(0xFF4D206F);
+  static const _coral = Color(0xFFF6A6AD);
+
+  void _abrirConta(BuildContext context, {required bool cadastro}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ContaLocalScreen(cadastro: cadastro),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final temConta = AppState.instancia.temConta;
     return Scaffold(
-      backgroundColor: const Color(0xFFF2E6F8),
-      body: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 420),
-          clipBehavior: Clip.none, // Permite que a nuvem saia ligeiramente para fora do topo se necessário
-          decoration: BoxDecoration(
-            color: const Color(0xFFF2E6F8),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.08),
-                blurRadius: 25,
-                spreadRadius: 5,
-              ),
-            ],
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              // ==========================================
-              // 1. CAMADA DA NUVEM NO TOPO
-              // ==========================================
-              Positioned(
-                top: -170, // Colocada exatamente no limite superior
-                left: 0,
-                right: 0,
-                child: Image.asset(
-                  'assets/nuvens.png',
-                  fit: BoxFit.fitWidth,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Padding(
-                      padding: EdgeInsets.all(20.0),
-                      child: Text(
-                        '[ Erro: Verifique se nuvens.png está na pasta assets ]',
-                        style: TextStyle(color: Colors.red, fontSize: 12),
-                      ),
-                    );
-                  },
-                ),
-              ),
-
-              // ==========================================
-              // 2. CONTEÚDO CENTRAL (Textos e botão)
-              // ==========================================
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 300),
-
-                      // Título com destaque de fundo ciano da paleta (#B3EBF2)
-                      Stack(
-                        children: [
-                          Positioned(
-                            top: 4,
-                            left: 0,
-                            child: Container(
-                              width: 250,
-                              height: 28,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFB3EBF2),
-                                borderRadius: BorderRadius.circular(6),
+      backgroundColor: _lilas,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Positioned(top: -29, left: -34, child: _Nuvem()),
+          const Positioned(top: -38, right: -28, child: _Nuvem()),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, viewport) {
+                final alturaMascote = (viewport.maxHeight * .29).clamp(
+                  100.0,
+                  228.0,
+                );
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: viewport.maxHeight),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 420),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const Text(
+                                'NeuroSteps',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: _roxo,
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                          ),
-                          const Text(
-                            'Uma descoberta\na cada dia',
-                            style: TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF8635D0), // Roxo principal (#8635D0)
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 14),
-
-                      // Subtítulo descritivo
-                      const Text(
-                        'Aprenda, observe e organize\ndescobertas sobre sua criança.',
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Color(0xFF8635D0),
-                          height: 1.4,
-                        ),
-                      ),
-
-                      const SizedBox(height: 28),
-
-                      // Botão com a cor coral da paleta (#FE818B)
-                      SizedBox(
-                        width: double.infinity,
-                        height: 54,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            // Navega para a próxima tela do fluxo
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const DadosResponsavelScreen(),
+                              const SizedBox(height: 20),
+                              Image.asset(
+                                'assets/ilustracao_pe.png',
+                                height: alturaMascote,
+                                fit: BoxFit.contain,
+                                excludeFromSemantics: true,
                               ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFE818B),
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                          ),
-                          child: const Text(
-                            'Começar Jornada',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                              const SizedBox(height: 20),
+                              const Text(
+                                'Uma descoberta a cada dia',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: _roxo,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.15,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              const Text(
+                                'Observe e registre as descobertas da sua criança.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: _roxo,
+                                  fontSize: 16,
+                                  height: 1.4,
+                                ),
+                              ),
+                              const SizedBox(height: 24),
+                              FilledButton(
+                                onPressed: () =>
+                                    _abrirConta(context, cadastro: !temConta),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: _coral,
+                                  foregroundColor: _roxo,
+                                  minimumSize: const Size.fromHeight(52),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 14,
+                                  ),
+                                  textStyle: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                child: Text(
+                                  temConta ? 'Entrar' : 'Criar conta',
+                                ),
+                              ),
+                              if (!temConta) ...[
+                                const SizedBox(height: 10),
+                                OutlinedButton(
+                                  onPressed: () =>
+                                      _abrirConta(context, cadastro: false),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: _roxo,
+                                    backgroundColor: const Color(0xFFFBF6FD),
+                                    side: const BorderSide(color: _roxo),
+                                    minimumSize: const Size.fromHeight(52),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 14,
+                                    ),
+                                    textStyle: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  child: const Text('Entrar'),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-
-              // ==========================================
-              // 3. CAMADA DA BORDA BRANCA (Controlo independente do arco)
-              // ==========================================
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: 300,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(200),
-                      topRight: Radius.circular(200),
                     ),
                   ),
-                ),
-              ),
-
-              // ==========================================
-              // 4. CAMADA DA IMAGEM DO PÉ (Controlo independente do boneco)
-              // ==========================================
-              Positioned(
-                bottom: -70,
-                left: 0,
-                right: 0,
-                height: 300,
-                child: Center(
-                  child: Image.asset(
-                    'assets/ilustracao_pe.png',
-                    height: 300,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Text(
-                        '[ Coloque ilustracao_pe.png na pasta assets ]',
-                        style: TextStyle(color: Colors.red, fontSize: 12),
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           ),
-        ),
+        ],
       ),
+    );
+  }
+}
+
+class _Nuvem extends StatelessWidget {
+  const _Nuvem();
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/nuvens.png',
+      width: 126,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
     );
   }
 }

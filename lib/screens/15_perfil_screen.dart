@@ -1,4 +1,7 @@
+import '../app_state.dart';
+
 import 'package:flutter/material.dart';
+
 import '05_inicio_screen.dart';
 import '06_jornada_screen.dart';
 import '12_descobertas_screen.dart';
@@ -6,7 +9,7 @@ import '10_registrar_descoberta_screen.dart';
 import '16_editar_dados_responsavel_screen.dart';
 import '17_editar_perfil_crianca_screen.dart';
 import '18_privacidade_seguranca_screen.dart';
-import '20_notificacoes_screen.dart';
+import '01_primeiro_acesso_screen.dart';
 
 class PerfilScreen extends StatefulWidget {
   final String nomeResponsavel;
@@ -43,17 +46,22 @@ class _PerfilScreenState extends State<PerfilScreen> {
     Navigator.push(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => RegistrarDescobertaScreen(
-          nomeResponsavel: _nomeResponsavel,
-          nomeCrianca: _nomeCrianca,
-          relacaoResponsavel: _relacaoResponsavel,
-          tituloMissao: 'Nova Descoberta',
-        ),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            RegistrarDescobertaScreen(
+              nomeResponsavel: _nomeResponsavel,
+              nomeCrianca: _nomeCrianca,
+              relacaoResponsavel: _relacaoResponsavel,
+              tituloMissao: 'Nova Descoberta',
+              etapaDescricao: 'Registro livre',
+            ),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           const begin = Offset(0.0, 1.0);
           const end = Offset.zero;
           const curve = Curves.easeInOutCubic;
-          var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+          var tween = Tween(
+            begin: begin,
+            end: end,
+          ).chain(CurveTween(curve: curve));
           var offsetAnimation = animation.drive(tween);
           return SlideTransition(position: offsetAnimation, child: child);
         },
@@ -74,12 +82,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
         ),
       ),
     );
-    if (resultado != null) {
-      setState(() {
-        _nomeResponsavel = resultado['nomeResponsavel'] ?? _nomeResponsavel;
-        _relacaoResponsavel = resultado['relacaoResponsavel'] ?? _relacaoResponsavel;
-      });
-    }
+    if (resultado != null && mounted) await _salvarPerfil(resultado);
   }
 
   Future<void> _abrirEditarPerfilCrianca() async {
@@ -88,14 +91,71 @@ class _PerfilScreenState extends State<PerfilScreen> {
       MaterialPageRoute(
         builder: (context) => EditarPerfilCriancaScreen(
           nomeCrianca: _nomeCrianca,
+          dataNascimento: AppState.instancia.perfil?['dataNascimento'] ?? '',
+          observacoes: AppState.instancia.perfil?['observacoesPerfil'] ?? '',
         ),
       ),
     );
-    if (resultado != null) {
-      setState(() {
-        _nomeCrianca = resultado['nomeCrianca'] ?? _nomeCrianca;
-      });
+    if (resultado != null && mounted) await _salvarPerfil(resultado);
+  }
+
+  Future<void> _salvarPerfil(Map<String, String> alteracoes) async {
+    final perfil = {
+      ...?AppState.instancia.perfil,
+      'nomeResponsavel': _nomeResponsavel,
+      'nomeCrianca': _nomeCrianca,
+      'relacaoResponsavel': _relacaoResponsavel,
+    };
+    for (final campo in [
+      'nomeResponsavel',
+      'nomeCrianca',
+      'relacaoResponsavel',
+    ]) {
+      final valor = alteracoes[campo]?.trim();
+      if (valor != null && valor.isNotEmpty) perfil[campo] = valor;
     }
+    for (final campo in ['dataNascimento', 'observacoesPerfil']) {
+      if (alteracoes.containsKey(campo)) perfil[campo] = alteracoes[campo]!;
+    }
+    try {
+      await AppState.instancia.salvarPerfil(perfil);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Não foi possível atualizar o perfil.')),
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _nomeResponsavel = perfil['nomeResponsavel']!;
+      _nomeCrianca = perfil['nomeCrianca']!;
+      _relacaoResponsavel = perfil['relacaoResponsavel']!;
+    });
+  }
+
+  bool _saindo = false;
+
+  Future<void> _sair() async {
+    setState(() => _saindo = true);
+    try {
+      await AppState.instancia.sair();
+    } catch (_) {
+      if (mounted) {
+        setState(() => _saindo = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Não foi possível sair do perfil.')),
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
+    final navegador = Navigator.of(context);
+    navegador.pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const WelcomeNewScreen()),
+      (_) => false,
+    );
   }
 
   void _abrirPrivacidadeSeguranca() {
@@ -103,15 +163,6 @@ class _PerfilScreenState extends State<PerfilScreen> {
       context,
       MaterialPageRoute(
         builder: (context) => const PrivacidadeSegurancaScreen(),
-      ),
-    );
-  }
-
-  void _abrirNotificacoes() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const NotificacoesScreen(),
       ),
     );
   }
@@ -161,7 +212,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border: Border.all(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.02),
@@ -178,10 +232,18 @@ class _PerfilScreenState extends State<PerfilScreen> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFE0F7FA),
                                 shape: BoxShape.circle,
-                                border: Border.all(color: const Color(0xFF00ACC1).withOpacity(0.3), width: 1),
+                                border: Border.all(
+                                  color: const Color(0xFF00ACC1)
+                                      .withOpacity(0.3),
+                                  width: 1,
+                                ),
                               ),
                               child: const Center(
-                                child: Icon(Icons.person_outline, color: Color(0xFF00ACC1), size: 30),
+                                child: Icon(
+                                  Icons.person_outline,
+                                  color: Color(0xFF00ACC1),
+                                  size: 30,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 16),
@@ -201,10 +263,15 @@ class _PerfilScreenState extends State<PerfilScreen> {
                                       ),
                                       const SizedBox(width: 8),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFE0F7FA),
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         child: const Text(
                                           'Responsável',
@@ -247,7 +314,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconColor: const Color(0xFF00ACC1),
                         iconBgColor: const Color(0xFFE0F7FA),
                         titulo: 'Dados do responsável',
-                        subtitulo: 'Edite seu nome e sua relação com a criança.',
+                        subtitulo:
+                            'Edite seu nome e sua relação com a criança.',
                         onTap: _abrirEditarDadosResponsavel,
                       ),
                       const SizedBox(height: 12),
@@ -256,7 +324,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         iconColor: const Color(0xFFFF8A65),
                         iconBgColor: const Color(0xFFFFEBEE),
                         titulo: 'Perfil da criança',
-                        subtitulo: 'Consulte e edite as informações de $_nomeCrianca.',
+                        subtitulo:
+                            'Consulte e edite as informações de $_nomeCrianca.',
                         onTap: _abrirEditarPerfilCrianca,
                       ),
                       const SizedBox(height: 24),
@@ -279,18 +348,19 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         onTap: _abrirPrivacidadeSeguranca,
                       ),
                       const SizedBox(height: 12),
-                      _buildConfigItem(
-                        icon: Icons.notifications_none_outlined,
-                        iconColor: const Color(0xFFFFB300),
-                        iconBgColor: const Color(0xFFFFF9C4),
-                        titulo: 'Notificações',
-                        subtitulo: 'Escolha se e quando deseja receber lembretes.',
-                        onTap: _abrirNotificacoes,
+                      OutlinedButton.icon(
+                        onPressed: _saindo ? null : _sair,
+                        icon: const Icon(Icons.logout),
+                        label: const Text('Sair do perfil'),
                       ),
                       const SizedBox(height: 28),
                       Row(
                         children: [
-                          Icon(Icons.lock_outline, size: 16, color: Colors.grey.shade500),
+                          Icon(
+                            Icons.lock_outline,
+                            size: 16,
+                            color: Colors.grey.shade500,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -393,7 +463,11 @@ class _PerfilScreenState extends State<PerfilScreen> {
                             color: Color(0xFFFE818B),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.add, color: Colors.white, size: 24),
+                          child: const Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 24,
+                          ),
                         );
                       },
                     ),
@@ -502,27 +576,36 @@ class _PerfilScreenState extends State<PerfilScreen> {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final color = isSelected ? const Color(0xFF8635D0) : const Color(0xFF8A8A8A);
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _IconePng(asset: asset, color: color, size: 22),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: color,
+    final color = isSelected
+        ? const Color(0xFF8635D0)
+        : const Color(0xFF8A8A8A);
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _IconePng(asset: asset, color: color, size: 22),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -534,11 +617,7 @@ class _IconePng extends StatelessWidget {
   final Color color;
   final double size;
 
-  const _IconePng({
-    required this.asset,
-    required this.color,
-    this.size = 24,
-  });
+  const _IconePng({required this.asset, required this.color, this.size = 24});
 
   @override
   Widget build(BuildContext context) {

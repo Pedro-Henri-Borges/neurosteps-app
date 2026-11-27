@@ -1,30 +1,98 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:image_picker/image_picker.dart';
+import 'package:neurostaps/app_state.dart';
 import 'package:neurostaps/main.dart';
+import 'package:neurostaps/conta_local.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Exibe a tela inicial do NeuroSteps', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MyApp(inicializacao: Future<void>.value()));
+    await tester.pumpAndSettle();
+    final entrar = find.text('Entrar');
+    await tester.ensureVisible(entrar);
+    await tester.tap(entrar);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Crie uma conta para acessar o NeuroSteps neste aparelho.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Criar conta'));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('E-mail'), findsOneWidget);
+    expect(find.text('Senha'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('Restaura perfil e mídia e apaga descobertas persistidas', () async {
+    final pasta = await Directory.systemTemp.createTemp('neurosteps-teste-');
+    addTearDown(() => pasta.delete(recursive: true));
+    const perfil = {
+      'nomeResponsavel': 'Pessoa Teste',
+      'nomeCrianca': 'Criança Teste',
+      'relacaoResponsavel': 'Responsável',
+    };
+    final origem = await File('${pasta.path}/anexo.m4a')
+        .writeAsString('exemplo');
+    final estado = AppState(pastaLocal: () async => pasta);
+    await estado.carregar();
+    await estado.salvarPerfil(perfil);
+    await Future.wait([
+      estado.adicionarDescoberta(
+        {
+          'titulo': 'Observação',
+          'categoria': 'Interesses',
+          'missao': 'Meu desenho favorito',
+        },
+        midias: {'audio': XFile(origem.path)},
+      ),
+      estado.adicionarDescoberta({
+        'titulo': 'Outra observação',
+        'categoria': 'Rotina',
+      }),
+    ]);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    const email = 'teste@example.com';
+    const senha = 'teste-offline-123';
+    final conta = await ContaLocal.criar(email, senha);
+    await estado.cadastrarConta(conta, {
+      ...perfil,
+      'nomeCrianca': 'Outro nome',
+    });
+    expect(estado.perfil, perfil);
+    final dados = await File('${pasta.path}/neurosteps/dados.json')
+        .readAsString();
+    expect(dados, isNot(contains(senha)));
+    await estado.sair();
+
+    final reaberto = AppState(pastaLocal: () async => pasta);
+    await reaberto.carregar();
+    expect(reaberto.perfil, perfil);
+    expect(reaberto.sessaoEncerrada, isTrue);
+    expect(reaberto.contagemPorCategoria, {'Interesses': 1, 'Rotina': 1});
+    expect(reaberto.missoesComRegistroEtapa1, 1);
+    final registro = reaberto.descobertas.last;
+    final arquivo = reaberto.arquivoDeMidia(
+      registro['midias']['audio'] as String,
+    );
+    expect(await arquivo.readAsString(), 'exemplo');
+
+    expect(await reaberto.entrar(email, 'senha-errada'), isFalse);
+    expect(reaberto.sessaoEncerrada, isTrue);
+    expect(await reaberto.entrar(' Teste@Example.com ', senha), isTrue);
+    await reaberto.carregar();
+    expect(reaberto.sessaoEncerrada, isFalse);
+    expect(reaberto.totalDescobertas, 2);
+
+    await reaberto.limparTudo();
+    expect(await arquivo.exists(), isFalse);
+    await reaberto.carregar();
+    expect(reaberto.descobertas, isEmpty);
+    expect(reaberto.perfil, perfil);
   });
 }

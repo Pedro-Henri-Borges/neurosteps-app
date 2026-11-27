@@ -2,31 +2,42 @@ import 'package:flutter/material.dart';
 
 class EditarPerfilCriancaScreen extends StatefulWidget {
   final String nomeCrianca;
+  final String dataNascimento;
+  final String observacoes;
 
   const EditarPerfilCriancaScreen({
     super.key,
     required this.nomeCrianca,
+    this.dataNascimento = '',
+    this.observacoes = '',
   });
 
   @override
-  State<EditarPerfilCriancaScreen> createState() => _EditarPerfilCriancaScreenState();
+  State<EditarPerfilCriancaScreen> createState() =>
+      _EditarPerfilCriancaScreenState();
 }
 
 class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
   late TextEditingController _nomeController;
-  final TextEditingController _dataNascimentoController = TextEditingController();
+  late final TextEditingController _dataNascimentoController;
+  late final TextEditingController _observacoesController;
   bool _isAdditionalInfoExpanded = false;
 
   @override
   void initState() {
     super.initState();
     _nomeController = TextEditingController(text: widget.nomeCrianca);
+    _dataNascimentoController = TextEditingController(
+      text: widget.dataNascimento,
+    );
+    _observacoesController = TextEditingController(text: widget.observacoes);
   }
 
   @override
   void dispose() {
     _nomeController.dispose();
     _dataNascimentoController.dispose();
+    _observacoesController.dispose();
     super.dispose();
   }
 
@@ -50,7 +61,7 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
       },
     );
 
-    if (dataEscolhida != null) {
+    if (mounted && dataEscolhida != null) {
       final dia = dataEscolhida.day.toString().padLeft(2, '0');
       final mes = dataEscolhida.month.toString().padLeft(2, '0');
       final ano = dataEscolhida.year.toString();
@@ -73,6 +84,8 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
 
     Navigator.pop(context, {
       'nomeCrianca': _nomeController.text.trim(),
+      'dataNascimento': _dataNascimentoController.text,
+      'observacoesPerfil': _observacoesController.text.trim(),
     });
   }
 
@@ -84,11 +97,17 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                   const Expanded(
@@ -155,15 +174,27 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                         controller: _nomeController,
                         decoration: InputDecoration(
                           hintText: 'Nome ou apelido',
-                          hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                          hintStyle: TextStyle(
+                            color: Colors.grey.shade400,
+                            fontSize: 14,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                            borderSide: BorderSide(
+                              color: Colors.blue.shade100,
+                              width: 1,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF8635D0),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),
@@ -195,16 +226,32 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                         onTap: _abrirCalendario,
                         decoration: InputDecoration(
                           hintText: 'DD/MM/AAAA',
-                          hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-                          suffixIcon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF8A8A8A), size: 20),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                          hintStyle: TextStyle(
+                            color: Colors.grey.shade400,
+                            fontSize: 14,
+                          ),
+                          suffixIcon: const Icon(
+                            Icons.calendar_today_outlined,
+                            color: Color(0xFF8A8A8A),
+                            size: 20,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                            borderSide: BorderSide(
+                              color: Colors.blue.shade100,
+                              width: 1,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF8635D0),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),
@@ -212,7 +259,8 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                       GestureDetector(
                         onTap: () {
                           setState(() {
-                            _isAdditionalInfoExpanded = !_isAdditionalInfoExpanded;
+                            _isAdditionalInfoExpanded =
+                                !_isAdditionalInfoExpanded;
                           });
                         },
                         child: Container(
@@ -220,13 +268,17 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.blue.shade100, width: 1),
+                            border: Border.all(
+                              color: Colors.blue.shade100,
+                              width: 1,
+                            ),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   const Text(
                                     'Informações adicionais',
@@ -237,7 +289,9 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                                     ),
                                   ),
                                   Icon(
-                                    _isAdditionalInfoExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                    _isAdditionalInfoExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
                                     color: const Color(0xFFC6E6B5),
                                   ),
                                 ],
@@ -253,16 +307,22 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                               if (_isAdditionalInfoExpanded) ...[
                                 const SizedBox(height: 12),
                                 TextField(
+                                  controller: _observacoesController,
                                   maxLines: 3,
                                   decoration: InputDecoration(
                                     hintText: 'Escreva alguma observação se desejar...',
-                                    hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+                                    hintStyle: TextStyle(
+                                      color: Colors.grey.shade400,
+                                      fontSize: 13,
+                                    ),
                                     filled: true,
                                     fillColor: const Color(0xFFFBF9FD),
                                     contentPadding: const EdgeInsets.all(12),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: Colors.grey.shade300),
+                                      borderSide: BorderSide(
+                                        color: Colors.grey.shade300,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -302,7 +362,10 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                         child: OutlinedButton(
                           onPressed: () => Navigator.pop(context),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                            side: const BorderSide(
+                              color: Color(0xFFE0E0E0),
+                              width: 1,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
@@ -322,7 +385,10 @@ class _EditarPerfilCriancaScreenState extends State<EditarPerfilCriancaScreen> {
                         child: Text(
                           'As alterações serão aplicadas ao perfil de ${widget.nomeCrianca} neste dispositivo.',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF7A7A7A),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 20),

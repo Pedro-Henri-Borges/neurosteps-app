@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_state.dart';
 import '05_inicio_screen.dart';
 import '06_jornada_screen.dart';
@@ -18,7 +19,8 @@ class DescobertaSalvaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final descoberta = AppState.instancia.ultimaDescoberta ?? <String, dynamic>{};
+    final descoberta =
+        AppState.instancia.ultimaDescoberta ?? <String, dynamic>{};
     final String categoria = descoberta['categoria'] ?? 'Interesses';
     final String tituloMissao = descoberta['missao'] ?? 'Atividade';
     final String descricao = descoberta['descricao'] ?? '';
@@ -31,11 +33,17 @@ class DescobertaSalvaScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -69,7 +77,11 @@ class DescobertaSalvaScreen extends StatelessWidget {
                           ),
                         ),
                         child: const Center(
-                          child: Icon(Icons.check, color: Color(0xFF8635D0), size: 36),
+                          child: Icon(
+                            Icons.check,
+                            color: Color(0xFF8635D0),
+                            size: 36,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -94,7 +106,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 14),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(20),
@@ -102,7 +117,11 @@ class DescobertaSalvaScreen extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: const [
-                            Icon(Icons.lock_outline, size: 14, color: Color(0xFF7A7A7A)),
+                            Icon(
+                              Icons.lock_outline,
+                              size: 14,
+                              color: Color(0xFF7A7A7A),
+                            ),
                             SizedBox(width: 6),
                             Text(
                               'Salva neste dispositivo',
@@ -121,7 +140,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border: Border.all(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.02),
@@ -137,7 +159,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFE0F7FA),
                                     borderRadius: BorderRadius.circular(10),
@@ -153,7 +178,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                                 ),
                                 Text(
                                   '$data às $horario',
-                                  style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xFF7A7A7A),
+                                  ),
                                 ),
                               ],
                             ),
@@ -169,7 +197,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               'Missão: $tituloMissao',
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF7A7A7A),
+                              ),
                             ),
                             const SizedBox(height: 12),
                             Container(
@@ -177,7 +208,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFE8F5E9).withOpacity(0.5),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xFF81C784).withOpacity(0.4)),
+                                border: Border.all(
+                                  color: const Color(0xFF81C784)
+                                      .withOpacity(0.4),
+                                ),
                               ),
                               child: Text(
                                 '“$descricao”',
@@ -222,7 +256,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                             children: [
                               Text(
                                 'Ver descoberta',
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               SizedBox(width: 8),
                               Icon(Icons.arrow_forward, size: 18),
@@ -237,7 +274,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                         child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
                             foregroundColor: const Color(0xFFFE818B),
-                            side: const BorderSide(color: Color(0xFFFE818B), width: 1.5),
+                            side: const BorderSide(
+                              color: Color(0xFFFE818B),
+                              width: 1.5,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(26),
                             ),
@@ -256,7 +296,10 @@ class DescobertaSalvaScreen extends StatelessWidget {
                           },
                           child: const Text(
                             'Continuar jornada',
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),

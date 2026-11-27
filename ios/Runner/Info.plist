@@ -2,12 +2,20 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Escolha fotos e vídeos para anexar às suas descobertas.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Capture fotos e vídeos para anexar às suas descobertas.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Proteja o acesso aos registros neste aparelho.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Grave áudio para anexar às suas descobertas.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Neurostaps</string>
+	<string>NeuroSteps</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
