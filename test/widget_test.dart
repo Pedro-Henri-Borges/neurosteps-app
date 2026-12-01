@@ -23,7 +23,6 @@ void main() {
       findsOneWidget,
     );
     await tester.tap(find.text('Criar conta'));
-
     await tester.pumpAndSettle();
     expect(find.text('E-mail'), findsOneWidget);
     expect(find.text('Senha'), findsOneWidget);
