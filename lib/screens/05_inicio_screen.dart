@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_state.dart';
 import '06_jornada_screen.dart';
 import '12_descobertas_screen.dart';
@@ -35,6 +36,7 @@ class _InicioScreenState extends State<InicioScreen> {
           nomeCrianca: widget.nomeCrianca,
           relacaoResponsavel: widget.relacaoResponsavel,
           tituloMissao: 'Nova Descoberta',
+          etapaDescricao: 'Registro livre',
         ),
       ),
     );
@@ -44,7 +46,8 @@ class _InicioScreenState extends State<InicioScreen> {
   Widget build(BuildContext context) {
     final Map<String, dynamic> missaoSugerida = {
       'titulo': 'Meu desenho favorito',
-      'subtitulo': 'Observe o que chama a atenção dela quando desenha livremente.',
+      'subtitulo':
+          'Observe o que chama a atenção dela quando desenha livremente.',
     };
 
     return Scaffold(
@@ -93,7 +96,11 @@ class _InicioScreenState extends State<InicioScreen> {
                       ],
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.notifications_none, color: Color(0xFF8635D0), size: 20),
+                      icon: const Icon(
+                        Icons.notifications_none,
+                        color: Color(0xFF8635D0),
+                        size: 20,
+                      ),
                       onPressed: () {},
                     ),
                   ),
@@ -142,7 +149,8 @@ class _InicioScreenState extends State<InicioScreen> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Text(
                                         'Cada passo é uma descoberta',
@@ -165,10 +173,13 @@ class _InicioScreenState extends State<InicioScreen> {
                                         padding: const EdgeInsets.all(12),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFE0F7FA),
-                                          borderRadius: BorderRadius.circular(16),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
                                         ),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             const Text(
                                               'Conhecendo a criança',
@@ -180,7 +191,7 @@ class _InicioScreenState extends State<InicioScreen> {
                                             ),
                                             const SizedBox(height: 2),
                                             Text(
-                                              '$feitas de 6 missões com registro',
+                                              '$feitas de ${AppState.totalMissoesEtapa1} missões com registro',
                                               style: const TextStyle(
                                                 fontSize: 11,
                                                 color: Color(0xFF7A7A7A),
@@ -188,11 +199,15 @@ class _InicioScreenState extends State<InicioScreen> {
                                             ),
                                             const SizedBox(height: 8),
                                             ClipRRect(
-                                              borderRadius: BorderRadius.circular(4),
+                                              borderRadius:
+                                                  BorderRadius.circular(4),
                                               child: LinearProgressIndicator(
                                                 value: progresso,
                                                 backgroundColor: Colors.white,
-                                                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00ACC1)),
+                                                valueColor:
+                                                    const AlwaysStoppedAnimation<
+                                                      Color
+                                                    >(Color(0xFF00ACC1)),
                                                 minHeight: 6,
                                               ),
                                             ),
@@ -205,34 +220,48 @@ class _InicioScreenState extends State<InicioScreen> {
                                         height: 46,
                                         child: ElevatedButton(
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor: const Color(0xFFFE818B),
+                                            backgroundColor: const Color(
+                                              0xFFFE818B,
+                                            ),
                                             foregroundColor: Colors.white,
                                             elevation: 0,
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(23),
+                                              borderRadius:
+                                                  BorderRadius.circular(23),
                                             ),
                                           ),
                                           onPressed: () {
                                             Navigator.pushReplacement(
                                               context,
                                               MaterialPageRoute(
-                                                builder: (context) => JornadaScreen(
-                                                  nomeResponsavel: widget.nomeResponsavel,
-                                                  nomeCrianca: widget.nomeCrianca,
-                                                  relacaoResponsavel: widget.relacaoResponsavel,
-                                                ),
+                                                builder: (context) =>
+                                                    JornadaScreen(
+                                                      nomeResponsavel: widget
+                                                          .nomeResponsavel,
+                                                      nomeCrianca:
+                                                          widget.nomeCrianca,
+                                                      relacaoResponsavel: widget
+                                                          .relacaoResponsavel,
+                                                    ),
                                               ),
                                             );
                                           },
                                           child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: const [
                                               Text(
                                                 'Continuar jornada',
-                                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
                                               SizedBox(width: 8),
-                                              Icon(Icons.arrow_forward, size: 16),
+                                              Icon(
+                                                Icons.arrow_forward,
+                                                size: 16,
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -270,7 +299,10 @@ class _InicioScreenState extends State<InicioScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xFFFFCDD2), width: 1),
+                              border: Border.all(
+                                color: const Color(0xFFFFCDD2),
+                                width: 1,
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withOpacity(0.02),
@@ -289,12 +321,17 @@ class _InicioScreenState extends State<InicioScreen> {
                                     color: const Color(0xFFF3E5F5),
                                     borderRadius: BorderRadius.circular(14),
                                   ),
-                                  child: const Icon(Icons.palette_outlined, color: Color(0xFF8635D0), size: 26),
+                                  child: const Icon(
+                                    Icons.palette_outlined,
+                                    color: Color(0xFF8635D0),
+                                    size: 26,
+                                  ),
                                 ),
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         missaoSugerida['titulo']!,
@@ -320,23 +357,37 @@ class _InicioScreenState extends State<InicioScreen> {
                                           height: 36,
                                           child: OutlinedButton(
                                             style: OutlinedButton.styleFrom(
-                                              foregroundColor: const Color(0xFFFE818B),
-                                              side: const BorderSide(color: Color(0xFFFE818B), width: 1.2),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(18),
+                                              foregroundColor: const Color(
+                                                0xFFFE818B,
                                               ),
-                                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                                              side: const BorderSide(
+                                                color: Color(0xFFFE818B),
+                                                width: 1.2,
+                                              ),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(18),
+                                              ),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 14,
+                                                  ),
                                             ),
                                             onPressed: () {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) => MissaoDetalheScreen(
-                                                    nomeResponsavel: widget.nomeResponsavel,
-                                                    nomeCrianca: widget.nomeCrianca,
-                                                    relacaoResponsavel: widget.relacaoResponsavel,
-                                                    tituloMissao: missaoSugerida['titulo']!,
-                                                  ),
+                                                  builder: (context) =>
+                                                      MissaoDetalheScreen(
+                                                        nomeResponsavel: widget
+                                                            .nomeResponsavel,
+                                                        nomeCrianca:
+                                                            widget.nomeCrianca,
+                                                        relacaoResponsavel: widget
+                                                            .relacaoResponsavel,
+                                                        tituloMissao:
+                                                            missaoSugerida['titulo']!,
+                                                      ),
                                                 ),
                                               );
                                             },
@@ -345,10 +396,16 @@ class _InicioScreenState extends State<InicioScreen> {
                                               children: const [
                                                 Text(
                                                   'Ver missão',
-                                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                                  style: TextStyle(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                                 ),
                                                 SizedBox(width: 4),
-                                                Icon(Icons.arrow_forward, size: 14),
+                                                Icon(
+                                                  Icons.arrow_forward,
+                                                  size: 14,
+                                                ),
                                               ],
                                             ),
                                           ),
@@ -379,9 +436,11 @@ class _InicioScreenState extends State<InicioScreen> {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => DescobertasScreen(
-                                          nomeResponsavel: widget.nomeResponsavel,
+                                          nomeResponsavel:
+                                              widget.nomeResponsavel,
                                           nomeCrianca: widget.nomeCrianca,
-                                          relacaoResponsavel: widget.relacaoResponsavel,
+                                          relacaoResponsavel:
+                                              widget.relacaoResponsavel,
                                         ),
                                       ),
                                     );
@@ -403,16 +462,30 @@ class _InicioScreenState extends State<InicioScreen> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => DetalheDescobertaScreen(
-                                      nomeCrianca: widget.nomeCrianca,
-                                      categoria: ultima['categoria'] ?? 'Interesses',
-                                      data: ultima['data'] ?? '27/10/2026',
-                                      horario: ultima['horario'] ?? '10:00',
-                                      titulo: ultima['titulo'] ?? 'Descoberta registrada',
-                                      missao: ultima['missao'] ?? 'Atividade',
-                                      etapaDescricao: ultima['etapaDescricao'] ?? 'Etapa 1: Conhecendo a Criança',
-                                      descricao: ultima['descricao'] ?? '',
-                                    ),
+                                    builder: (context) =>
+                                        DetalheDescobertaScreen(
+                                          nomeCrianca: widget.nomeCrianca,
+                                          categoria:
+                                              ultima['categoria'] ??
+                                              'Interesses',
+                                          data:
+                                              ultima['data'] ??
+                                              'Data indisponível',
+                                          horario: ultima['horario'] ?? '',
+                                          titulo:
+                                              ultima['titulo'] ??
+                                              'Descoberta registrada',
+                                          missao:
+                                              ultima['missao'] ?? 'Atividade',
+                                          etapaDescricao:
+                                              ultima['etapaDescricao'] ??
+                                              'Etapa 1: Conhecendo a Criança',
+                                          descricao: ultima['descricao'] ?? '',
+                                          midias:
+                                              (ultima['midias'] as Map?)
+                                                  ?.cast<String, String>() ??
+                                              const {},
+                                        ),
                                   ),
                                 );
                               },
@@ -421,7 +494,10 @@ class _InicioScreenState extends State<InicioScreen> {
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: Colors.grey.shade200, width: 1),
+                                  border: Border.all(
+                                    color: Colors.grey.shade200,
+                                    width: 1,
+                                  ),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withOpacity(0.02),
@@ -434,13 +510,19 @@ class _InicioScreenState extends State<InicioScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 4,
+                                          ),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFFE0F7FA),
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
                                           ),
                                           child: Text(
                                             ultima['categoria'] ?? 'Interesses',
@@ -452,14 +534,18 @@ class _InicioScreenState extends State<InicioScreen> {
                                           ),
                                         ),
                                         Text(
-                                          ultima['data'] ?? '27/10/2026',
-                                          style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                                          ultima['data'] ?? 'Data indisponível',
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Color(0xFF7A7A7A),
+                                          ),
                                         ),
                                       ],
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      ultima['titulo'] ?? 'Descoberta registrada',
+                                      ultima['titulo'] ??
+                                          'Descoberta registrada',
                                       style: const TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
@@ -470,7 +556,8 @@ class _InicioScreenState extends State<InicioScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFB3EBF2).withOpacity(0.3),
+                                        color: const Color(0xFFB3EBF2)
+                                            .withOpacity(0.3),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Text(
@@ -568,7 +655,11 @@ class _InicioScreenState extends State<InicioScreen> {
                             color: Color(0xFFFE818B),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.add, color: Colors.white, size: 24),
+                          child: const Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 24,
+                          ),
                         );
                       },
                     ),
@@ -622,27 +713,36 @@ class _InicioScreenState extends State<InicioScreen> {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final color = isSelected ? const Color(0xFF8635D0) : const Color(0xFF8A8A8A);
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _IconePng(asset: asset, color: color, size: 22),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: color,
+    final color = isSelected
+        ? const Color(0xFF8635D0)
+        : const Color(0xFF8A8A8A);
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _IconePng(asset: asset, color: color, size: 22),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -654,11 +754,7 @@ class _IconePng extends StatelessWidget {
   final Color color;
   final double size;
 
-  const _IconePng({
-    required this.asset,
-    required this.color,
-    this.size = 24,
-  });
+  const _IconePng({required this.asset, required this.color, this.size = 24});
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,18 @@
+import '../app_state.dart';
+import '../conta_local.dart';
+
 import 'package:flutter/material.dart';
+
 import '05_inicio_screen.dart';
 
 class PerfilCriancaScreen extends StatefulWidget {
+  final ContaLocal conta;
   final String nomeResponsavel;
   final String relacaoResponsavel;
 
   const PerfilCriancaScreen({
     super.key,
+    required this.conta,
     required this.nomeResponsavel,
     this.relacaoResponsavel = 'Mãe',
   });
@@ -16,10 +22,13 @@ class PerfilCriancaScreen extends StatefulWidget {
 }
 
 class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
+  bool _salvando = false;
   final TextEditingController _nomeCriancaController = TextEditingController();
-  final TextEditingController _dataNascimentoController = TextEditingController();
-  final TextEditingController _infoAdicionaisController = TextEditingController();
-  
+  final TextEditingController _dataNascimentoController =
+      TextEditingController();
+  final TextEditingController _infoAdicionaisController =
+      TextEditingController();
+
   bool _mostrarInformacoesAdicionais = false;
 
   @override
@@ -56,7 +65,7 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
       final dia = dataEscolhida.day.toString().padLeft(2, '0');
       final mes = dataEscolhida.month.toString().padLeft(2, '0');
       final ano = dataEscolhida.year.toString();
-      
+
       setState(() {
         _dataNascimentoController.text = '$dia/$mes/$ano';
       });
@@ -72,13 +81,19 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
           children: [
             // Cabeçalho com botão voltar e barras de progresso
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Column(
                 children: [
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: Color(0xFF8635D0),
+                        ),
                         onPressed: () => Navigator.pop(context),
                       ),
                       const Expanded(
@@ -115,7 +130,9 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                           child: Container(
                             height: 4,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFB5E88E), // Verde claro estilo Figma
+                              color: const Color(
+                                0xFFB5E88E,
+                              ), // Verde claro estilo Figma
                               borderRadius: BorderRadius.circular(2),
                             ),
                           ),
@@ -170,7 +187,10 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           filled: true,
                           fillColor: const Color(0xFFFBF9FD),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: BorderSide(color: Colors.grey.shade200),
@@ -181,7 +201,10 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF8635D0),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),
@@ -219,22 +242,36 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                               hintStyle: TextStyle(color: Colors.grey.shade400),
                               filled: true,
                               fillColor: const Color(0xFFFBF9FD),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 16,
+                              ),
                               suffixIcon: IconButton(
-                                icon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF8635D0), size: 20),
+                                icon: const Icon(
+                                  Icons.calendar_today_outlined,
+                                  color: Color(0xFF8635D0),
+                                  size: 20,
+                                ),
                                 onPressed: () => _abrirCalendario(context),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
-                                borderSide: BorderSide(color: Colors.grey.shade200),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade200,
+                                ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
-                                borderSide: BorderSide(color: Colors.grey.shade200),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade200,
+                                ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
-                                borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFF8635D0),
+                                  width: 1.5,
+                                ),
                               ),
                             ),
                           ),
@@ -246,7 +283,8 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       GestureDetector(
                         onTap: () {
                           setState(() {
-                            _mostrarInformacoesAdicionais = !_mostrarInformacoesAdicionais;
+                            _mostrarInformacoesAdicionais =
+                                !_mostrarInformacoesAdicionais;
                           });
                         },
                         child: Container(
@@ -260,7 +298,8 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   const Text(
                                     'Informações adicionais',
@@ -293,13 +332,17 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                                   maxLines: 3,
                                   decoration: InputDecoration(
                                     hintText: 'Escreva alguma observação se desejar...',
-                                    hintStyle: TextStyle(color: Colors.grey.shade400),
+                                    hintStyle: TextStyle(
+                                      color: Colors.grey.shade400,
+                                    ),
                                     filled: true,
                                     fillColor: Colors.white,
                                     contentPadding: const EdgeInsets.all(12),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: Colors.grey.shade300),
+                                      borderSide: BorderSide(
+                                        color: Colors.grey.shade300,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -315,24 +358,72 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
-                          onPressed: () {
-                            final nomeCrianca = _nomeCriancaController.text.trim().isEmpty
-                                ? 'Maria'
-                                : _nomeCriancaController.text.trim();
-
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => InicioScreen(
-                                  nomeResponsavel: widget.nomeResponsavel,
-                                  nomeCrianca: nomeCrianca,
-                                  relacaoResponsavel: widget.relacaoResponsavel,
-                                ),
-                              ),
-                            );
-                          },
+                          onPressed: _salvando
+                              ? null
+                              : () async {
+                                  final nomeCrianca = _nomeCriancaController
+                                      .text
+                                      .trim();
+                                  if (nomeCrianca.isEmpty) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          'Informe um nome ou apelido.',
+                                        ),
+                                      ),
+                                    );
+                                    return;
+                                  }
+                                  setState(() => _salvando = true);
+                                  try {
+                                    await AppState.instancia.cadastrarConta(
+                                      widget.conta,
+                                      {
+                                        'nomeResponsavel':
+                                            widget.nomeResponsavel,
+                                        'nomeCrianca': nomeCrianca,
+                                        'dataNascimento':
+                                            _dataNascimentoController.text,
+                                        'observacoesPerfil':
+                                            _infoAdicionaisController.text
+                                                .trim(),
+                                        'relacaoResponsavel':
+                                            widget.relacaoResponsavel,
+                                      },
+                                    );
+                                  } catch (_) {
+                                    if (context.mounted) {
+                                      setState(() => _salvando = false);
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Não foi possível salvar o perfil.',
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                    return;
+                                  }
+                                  if (!context.mounted) return;
+                                  Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => InicioScreen(
+                                        nomeResponsavel: widget.nomeResponsavel,
+                                        nomeCrianca: nomeCrianca,
+                                        relacaoResponsavel:
+                                            widget.relacaoResponsavel,
+                                      ),
+                                    ),
+                                    (_) => false,
+                                  );
+                                },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFE818B), // Cor Coral
+                            backgroundColor: const Color(
+                              0xFFFE818B,
+                            ), // Cor Coral
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -351,7 +442,11 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+                              Icon(
+                                Icons.arrow_forward,
+                                size: 18,
+                                color: Colors.white,
+                              ),
                             ],
                           ),
                         ),

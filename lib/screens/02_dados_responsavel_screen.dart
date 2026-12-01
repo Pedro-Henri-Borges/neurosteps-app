@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+
+import '../conta_local.dart';
 import '03_perfil_crianca_screen.dart';
 
 class DadosResponsavelScreen extends StatefulWidget {
-  const DadosResponsavelScreen({super.key});
+  const DadosResponsavelScreen({super.key, required this.conta});
+
+  final ContaLocal conta;
 
   @override
   State<DadosResponsavelScreen> createState() => _DadosResponsavelScreenState();
@@ -26,11 +30,17 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -75,14 +85,20 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           filled: true,
                           fillColor: const Color(0xFFF9F5FC),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: BorderSide.none,
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF8635D0),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),
@@ -109,14 +125,21 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
                         height: 54,
                         child: ElevatedButton(
                           onPressed: () {
-                            final nome = _nameController.text.trim().isEmpty
-                                ? 'Visitante'
-                                : _nameController.text.trim();
+                            final nome = _nameController.text.trim();
+                            if (nome.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Informe seu nome ou apelido.'),
+                                ),
+                              );
+                              return;
+                            }
 
                             Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (context) => PerfilCriancaScreen(
+                                  conta: widget.conta,
                                   nomeResponsavel: nome,
                                   relacaoResponsavel: _relacaoSelecionada,
                                 ),
@@ -143,7 +166,11 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+                              Icon(
+                                Icons.arrow_forward,
+                                size: 18,
+                                color: Colors.white,
+                              ),
                             ],
                           ),
                         ),
@@ -171,7 +198,9 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: selecionado ? const Color(0xFFF2E6F8).withOpacity(0.5) : const Color(0xFFF9F5FC),
+          color: selecionado
+              ? const Color(0xFFF2E6F8).withOpacity(0.5)
+              : const Color(0xFFF9F5FC),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selecionado ? const Color(0xFF8635D0) : Colors.transparent,
@@ -197,12 +226,14 @@ class _DadosResponsavelScreenState extends State<DadosResponsavelScreen> {
               ),
             ),
             const SizedBox(width: 12),
-            Text(
-              titulo,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: selecionado ? FontWeight.bold : FontWeight.normal,
-                color: const Color(0xFF2C2C2C),
+            Expanded(
+              child: Text(
+                titulo,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: selecionado ? FontWeight.bold : FontWeight.normal,
+                  color: const Color(0xFF2C2C2C),
+                ),
               ),
             ),
           ],

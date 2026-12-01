@@ -1,3 +1,5 @@
+import 'package:open_filex/open_filex.dart';
+import '../app_state.dart';
 import 'package:flutter/material.dart';
 
 class DetalheDescobertaScreen extends StatelessWidget {
@@ -9,6 +11,7 @@ class DetalheDescobertaScreen extends StatelessWidget {
   final String missao;
   final String etapaDescricao;
   final String descricao;
+  final Map<String, String> midias;
 
   const DetalheDescobertaScreen({
     super.key,
@@ -20,6 +23,7 @@ class DetalheDescobertaScreen extends StatelessWidget {
     required this.missao,
     required this.etapaDescricao,
     required this.descricao,
+    this.midias = const {},
   });
 
   Color _corCategoria(String cat) {
@@ -51,11 +55,13 @@ class DetalheDescobertaScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon:
+                        const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
                     onPressed: () => Navigator.pop(context),
                   ),
                   const Expanded(
@@ -91,7 +97,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
                               color: corCategoria.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(16),
@@ -102,26 +109,33 @@ class DetalheDescobertaScreen extends StatelessWidget {
                                 Container(
                                   width: 6,
                                   height: 6,
-                                  decoration: BoxDecoration(color: corCategoria, shape: BoxShape.circle),
+                                  decoration: BoxDecoration(
+                                      color: corCategoria,
+                                      shape: BoxShape.circle),
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   categoria,
-                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: corCategoria),
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: corCategoria),
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(width: 8),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
                               border: Border.all(color: Colors.grey.shade300),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Text(
                               'Sobre $nomeCrianca',
-                              style: const TextStyle(fontSize: 11, color: Color(0xFF7A7A7A)),
+                              style: const TextStyle(
+                                  fontSize: 11, color: Color(0xFF7A7A7A)),
                             ),
                           ),
                         ],
@@ -129,7 +143,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       Text(
                         '$data às $horario',
-                        style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                        style: const TextStyle(
+                            fontSize: 12, color: Color(0xFF7A7A7A)),
                       ),
                       const SizedBox(height: 6),
                       Text(
@@ -143,11 +158,13 @@ class DetalheDescobertaScreen extends StatelessWidget {
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          Icon(Icons.smartphone_outlined, size: 14, color: Colors.grey.shade500),
+                          Icon(Icons.smartphone_outlined,
+                              size: 14, color: Colors.grey.shade500),
                           const SizedBox(width: 6),
                           Text(
                             'Salva neste dispositivo',
-                            style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                            style: TextStyle(
+                                fontSize: 11, color: Colors.grey.shade600),
                           ),
                         ],
                       ),
@@ -157,7 +174,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFFFAF7FC),
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border:
+                              Border.all(color: Colors.grey.shade200, width: 1),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +201,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               etapaDescricao,
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                              style: const TextStyle(
+                                  fontSize: 12, color: Color(0xFF7A7A7A)),
                             ),
                           ],
                         ),
@@ -194,7 +213,9 @@ class DetalheDescobertaScreen extends StatelessWidget {
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(color: Color(0xFFFFB300), shape: BoxShape.circle),
+                            decoration: const BoxDecoration(
+                                color: Color(0xFFFFB300),
+                                shape: BoxShape.circle),
                           ),
                           const SizedBox(width: 8),
                           const Text(
@@ -214,10 +235,13 @@ class DetalheDescobertaScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFFE8F5E9).withOpacity(0.5),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: const Color(0xFF81C784).withOpacity(0.4)),
+                          border: Border.all(
+                              color: const Color(0xFF81C784).withOpacity(0.4)),
                         ),
                         child: Text(
-                          '“$descricao”',
+                          descricao.isEmpty
+                              ? 'Descoberta registrada com mídia.'
+                              : '“$descricao”',
                           style: const TextStyle(
                             fontSize: 14,
                             fontStyle: FontStyle.italic,
@@ -229,8 +253,49 @@ class DetalheDescobertaScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       const Text(
                         'Esta observação reflete um momento espontâneo e fica organizada no seu histórico de descobertas.',
-                        style: TextStyle(fontSize: 12, color: Color(0xFF7A7A7A), height: 1.3),
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF7A7A7A),
+                            height: 1.3),
                       ),
+                      if (midias['foto'] case final caminho?)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Image.file(
+                            AppState.instancia.arquivoDeMidia(caminho),
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) =>
+                                const Text('Foto indisponível.'),
+                          ),
+                        ),
+                      for (final item
+                          in midias.entries.where((item) => item.key != 'foto'))
+                        ListTile(
+                          leading: Icon(item.key == 'audio'
+                              ? Icons.headphones
+                              : Icons.videocam_outlined),
+                          title: Text(item.key == 'audio'
+                              ? 'Ouvir áudio'
+                              : 'Abrir vídeo'),
+                          onTap: () async {
+                            try {
+                              final arquivo =
+                                  AppState.instancia.arquivoDeMidia(item.value);
+                              final resultado =
+                                  await OpenFilex.open(arquivo.path);
+                              if (resultado.type == ResultType.done) return;
+                            } catch (_) {
+                              // A interface usa a mesma mensagem para falhas do aparelho e de leitura.
+                            }
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text(
+                                        'Não foi possível abrir o anexo.')),
+                              );
+                            }
+                          },
+                        ),
                       const SizedBox(height: 32),
                       SizedBox(
                         width: double.infinity,
@@ -239,8 +304,10 @@ class DetalheDescobertaScreen extends StatelessWidget {
                           onPressed: () => Navigator.pop(context),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: const Color(0xFFFE818B),
-                            side: const BorderSide(color: Color(0xFFFE818B), width: 1.5),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                            side: const BorderSide(
+                                color: Color(0xFFFE818B), width: 1.5),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(26)),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -249,7 +316,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 'Voltar para $categoria',
-                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                    fontSize: 14, fontWeight: FontWeight.bold),
                               ),
                             ],
                           ),
@@ -260,7 +328,8 @@ class DetalheDescobertaScreen extends StatelessWidget {
                         child: Text(
                           'Informações salvas localmente neste dispositivo para seu acompanhamento familiar.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 11, color: Color(0xFF8A8A8A)),
+                          style:
+                              TextStyle(fontSize: 11, color: Color(0xFF8A8A8A)),
                         ),
                       ),
                       const SizedBox(height: 20),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_state.dart';
 import '08_conteudo_educativo_screen.dart';
 import '09_passo_a_passo_missao_screen.dart';
@@ -23,7 +24,8 @@ class MissaoDetalheScreen extends StatelessWidget {
       {
         'icone': Icons.palette_outlined,
         'titulo': 'Meu desenho favorito',
-        'subtitulo': 'Observe o que chama a atenção dela quando desenha livremente.',
+        'subtitulo':
+            'Observe o que chama a atenção dela quando desenha livremente.',
       },
       {
         'icone': Icons.star_outline,
@@ -43,7 +45,8 @@ class MissaoDetalheScreen extends StatelessWidget {
       {
         'icone': Icons.explore_outlined,
         'titulo': 'Interesses do cotidiano',
-        'subtitulo': 'Perceba quais objetos e situações despertam a atenção dela.',
+        'subtitulo':
+            'Perceba quais objetos e situações despertam a atenção dela.',
       },
     ];
 
@@ -53,11 +56,17 @@ class MissaoDetalheScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -79,7 +88,10 @@ class MissaoDetalheScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFFEBEE),
                           borderRadius: BorderRadius.circular(20),
@@ -94,7 +106,6 @@ class MissaoDetalheScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-
                       const Text(
                         'Conhecendo a Criança',
                         style: TextStyle(
@@ -113,17 +124,17 @@ class MissaoDetalheScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-
                       AnimatedBuilder(
                         animation: AppState.instancia,
                         builder: (context, _) {
-                          final feitas = AppState.instancia.missoesComRegistroEtapa1;
+                          final feitas =
+                              AppState.instancia.missoesComRegistroEtapa1;
                           final progresso = AppState.instancia.progressoEtapa1;
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '$feitas de 6 missões com registro',
+                                '$feitas de ${AppState.totalMissoesEtapa1} missões com registro',
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -136,7 +147,10 @@ class MissaoDetalheScreen extends StatelessWidget {
                                 child: LinearProgressIndicator(
                                   value: progresso,
                                   backgroundColor: Colors.grey.shade200,
-                                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFFE818B)),
+                                  valueColor:
+                                      const AlwaysStoppedAnimation<Color>(
+                                        Color(0xFFFE818B),
+                                      ),
                                   minHeight: 6,
                                 ),
                               ),
@@ -144,7 +158,6 @@ class MissaoDetalheScreen extends StatelessWidget {
                           );
                         },
                       ),
-
                       const SizedBox(height: 28),
                       const Text(
                         'Para aprender',
@@ -160,7 +173,10 @@ class MissaoDetalheScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.grey.shade200, width: 1),
+                          border: Border.all(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.02),
@@ -182,12 +198,17 @@ class MissaoDetalheScreen extends StatelessWidget {
                                     color: const Color(0xFFF2E6F8),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(Icons.menu_book_outlined, color: Color(0xFF8635D0), size: 22),
+                                  child: const Icon(
+                                    Icons.menu_book_outlined,
+                                    color: Color(0xFF8635D0),
+                                    size: 22,
+                                  ),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: const [
                                       Text(
                                         'Como observar interesses sem direcionar a escolha',
@@ -220,12 +241,14 @@ class MissaoDetalheScreen extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => ConteudoEducativoScreen(
-                                        nomeResponsavel: nomeResponsavel,
-                                        nomeCrianca: nomeCrianca,
-                                        relacaoResponsavel: relacaoResponsavel,
-                                        tituloMissao: tituloMissao,
-                                      ),
+                                      builder: (context) =>
+                                          ConteudoEducativoScreen(
+                                            nomeResponsavel: nomeResponsavel,
+                                            nomeCrianca: nomeCrianca,
+                                            relacaoResponsavel:
+                                                relacaoResponsavel,
+                                            tituloMissao: tituloMissao,
+                                          ),
                                     ),
                                   );
                                 },
@@ -242,7 +265,10 @@ class MissaoDetalheScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Ler conteúdo',
-                                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                     SizedBox(width: 6),
                                     Icon(Icons.arrow_forward, size: 16),
@@ -253,7 +279,6 @@ class MissaoDetalheScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 28),
                       const Text(
                         'Para observar',
@@ -264,7 +289,6 @@ class MissaoDetalheScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-
                       AnimatedBuilder(
                         animation: AppState.instancia,
                         builder: (context, _) {
@@ -274,10 +298,14 @@ class MissaoDetalheScreen extends StatelessWidget {
 
                           return Column(
                             children: missoes.map((missao) {
-                              final IconData icone = missao['icone'] as IconData;
+                              final IconData icone =
+                                  missao['icone'] as IconData;
                               final String titulo = missao['titulo'] as String;
-                              final String subtitulo = missao['subtitulo'] as String;
-                              final bool jaRegistrada = registradas.contains(titulo);
+                              final String subtitulo =
+                                  missao['subtitulo'] as String;
+                              final bool jaRegistrada = registradas.contains(
+                                titulo,
+                              );
 
                               return Container(
                                 margin: const EdgeInsets.only(bottom: 12),
@@ -285,7 +313,10 @@ class MissaoDetalheScreen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(18),
-                                  border: Border.all(color: Colors.grey.shade200, width: 1),
+                                  border: Border.all(
+                                    color: Colors.grey.shade200,
+                                    width: 1,
+                                  ),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withOpacity(0.02),
@@ -296,19 +327,19 @@ class MissaoDetalheScreen extends StatelessWidget {
                                 ),
                                 child: GestureDetector(
                                   onTap: () {
-                                    if (titulo == 'Meu desenho favorito') {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => PassoAPassoMissaoScreen(
-                                            nomeResponsavel: nomeResponsavel,
-                                            nomeCrianca: nomeCrianca,
-                                            relacaoResponsavel: relacaoResponsavel,
-                                            tituloMissao: titulo,
-                                          ),
-                                        ),
-                                      );
-                                    }
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            PassoAPassoMissaoScreen(
+                                              nomeResponsavel: nomeResponsavel,
+                                              nomeCrianca: nomeCrianca,
+                                              relacaoResponsavel:
+                                                  relacaoResponsavel,
+                                              tituloMissao: titulo,
+                                            ),
+                                      ),
+                                    );
                                   },
                                   child: Row(
                                     children: [
@@ -317,14 +348,21 @@ class MissaoDetalheScreen extends StatelessWidget {
                                         height: 44,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFF2E6F8),
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
-                                        child: Icon(icone, color: const Color(0xFF8635D0), size: 22),
+                                        child: Icon(
+                                          icone,
+                                          color: const Color(0xFF8635D0),
+                                          size: 22,
+                                        ),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Row(
                                               children: [
@@ -333,14 +371,19 @@ class MissaoDetalheScreen extends StatelessWidget {
                                                     titulo,
                                                     style: const TextStyle(
                                                       fontSize: 14,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                       color: Color(0xFF8635D0),
                                                     ),
                                                   ),
                                                 ),
                                                 if (jaRegistrada) ...[
                                                   const SizedBox(width: 6),
-                                                  const Icon(Icons.check_circle, size: 14, color: Color(0xFF00897B)),
+                                                  const Icon(
+                                                    Icons.check_circle,
+                                                    size: 14,
+                                                    color: Color(0xFF00897B),
+                                                  ),
                                                 ],
                                               ],
                                             ),
@@ -356,7 +399,11 @@ class MissaoDetalheScreen extends StatelessWidget {
                                           ],
                                         ),
                                       ),
-                                      const Icon(Icons.chevron_right, color: Color(0xFFFE818B), size: 20),
+                                      const Icon(
+                                        Icons.chevron_right,
+                                        color: Color(0xFFFE818B),
+                                        size: 20,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -365,13 +412,15 @@ class MissaoDetalheScreen extends StatelessWidget {
                           );
                         },
                       ),
-
                       const SizedBox(height: 12),
                       const Center(
                         child: Text(
                           'Você pode voltar às missões e registrar novas descobertas quando quiser.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 11, color: Color(0xFF8A8A8A)),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF8A8A8A),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 20),
