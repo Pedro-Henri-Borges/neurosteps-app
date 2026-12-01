@@ -73,7 +73,6 @@ class ConteudoEducativoScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Ícone no topo
                       Container(
                         width: 40,
                         height: 40,
@@ -157,7 +156,6 @@ class ConteudoEducativoScreen extends StatelessWidget {
 
                       const SizedBox(height: 12),
 
-                      // Card final: "Que tal observar na prática?"
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(

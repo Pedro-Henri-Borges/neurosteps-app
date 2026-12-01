@@ -39,7 +39,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
     super.dispose();
   }
 
-  // Função para abrir o calendário e formatar no padrão DD/MM/AAAA
   Future<void> _abrirCalendario(BuildContext context) async {
     final DateTime? dataEscolhida = await showDatePicker(
       context: context,
@@ -50,7 +49,7 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
         return Theme(
           data: ThemeData.light().copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF8635D0), // Roxo principal do app
+              primary: Color(0xFF8635D0),
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Color(0xFF2C2C2C),
@@ -75,11 +74,10 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2E6F8), // Fundo roxo claro suave
+      backgroundColor: const Color(0xFFF2E6F8),
       body: SafeArea(
         child: Column(
           children: [
-            // Cabeçalho com botão voltar e barras de progresso
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 16.0,
@@ -111,7 +109,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // Barras de progresso do topo
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: Row(
@@ -130,9 +127,7 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                           child: Container(
                             height: 4,
                             decoration: BoxDecoration(
-                              color: const Color(
-                                0xFFB5E88E,
-                              ), // Verde claro estilo Figma
+                              color: const Color(0xFFB5E88E),
                               borderRadius: BorderRadius.circular(2),
                             ),
                           ),
@@ -144,7 +139,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
               ),
             ),
 
-            // Conteúdo principal em container branco arredondado
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -170,7 +164,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Campo: Nome da Criança
                       const Text(
                         'Como podemos chamar sua criança?',
                         style: TextStyle(
@@ -210,7 +203,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Campo: Data de nascimento com Calendário
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: const [
@@ -279,7 +271,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // Bloco Expansível: Informações adicionais
                       GestureDetector(
                         onTap: () {
                           setState(() {
@@ -353,7 +344,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       ),
                       const SizedBox(height: 32),
 
-                      // Botão Continuar
                       SizedBox(
                         width: double.infinity,
                         height: 54,
@@ -421,9 +411,7 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                                   );
                                 },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(
-                              0xFFFE818B,
-                            ), // Cor Coral
+                            backgroundColor: const Color(0xFFFE818B),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -453,7 +441,6 @@ class _PerfilCriancaScreenState extends State<PerfilCriancaScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Rodapé informativo
                       const Center(
                         child: Text(
                           'Você poderá editar essas informações depois.',
