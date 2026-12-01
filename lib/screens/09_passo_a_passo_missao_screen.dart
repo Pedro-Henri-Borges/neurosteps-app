@@ -95,7 +95,6 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
 
-                      // Card "O que observar?"
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
@@ -193,7 +192,6 @@ class PassoAPassoMissaoScreen extends StatelessWidget {
 
                       const SizedBox(height: 16),
 
-                      // Nota lateral
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,

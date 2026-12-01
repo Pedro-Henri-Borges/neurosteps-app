@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import '05_inicio_screen.dart'; // <--- Importa a tela inicial
+import '05_inicio_screen.dart';
 
 class ProtecaoAcessoScreen extends StatefulWidget {
   final String nomeResponsavel;
 
-  const ProtecaoAcessoScreen({
-    super.key,
-    required this.nomeResponsavel,
-  });
+  const ProtecaoAcessoScreen({super.key, required this.nomeResponsavel});
 
   @override
   State<ProtecaoAcessoScreen> createState() => _ProtecaoAcessoScreenState();
@@ -23,17 +20,22 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2E6F8), // Fundo lilás suave padrão
+      backgroundColor: const Color(0xFFF2E6F8),
       body: SafeArea(
         child: Column(
           children: [
-            // Cabeçalho (Seta de voltar e Título)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 12.0,
+              ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF8635D0)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8635D0),
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                   const Expanded(
@@ -47,14 +49,13 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 48), // Equilíbrio visual do layout
+                  const SizedBox(width: 48),
                 ],
               ),
             ),
 
             const SizedBox(height: 10),
 
-            // Card Branco Inferior com as opções de PIN e Biometria
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -70,7 +71,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // Ícone de Segurança Superior
                       const Icon(
                         Icons.admin_panel_settings_outlined,
                         size: 48,
@@ -78,7 +78,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                       ),
                       const SizedBox(height: 12),
 
-                      // Título principal
                       const Text(
                         'Vamos proteger suas\ndescobertas?',
                         textAlign: TextAlign.center,
@@ -91,7 +90,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                       ),
                       const SizedBox(height: 8),
 
-                      // Subtítulo descritivo
                       const Text(
                         'Crie um PIN para controlar o acesso ao\nNeuroSteps neste dispositivo.',
                         textAlign: TextAlign.center,
@@ -103,18 +101,19 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Bloco de Inputs de PIN (envolvido num card com contorno)
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.blue.shade100, width: 1),
+                          border: Border.all(
+                            color: Colors.blue.shade100,
+                            width: 1,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Campo: Crie um PIN
                             const Text(
                               'Crie um PIN',
                               style: TextStyle(
@@ -126,7 +125,10 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                             const SizedBox(height: 2),
                             const Text(
                               'Use 6 dígitos numéricos.',
-                              style: TextStyle(fontSize: 12, color: Color(0xFF8A8A8A)),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF8A8A8A),
+                              ),
                             ),
                             const SizedBox(height: 8),
                             TextField(
@@ -137,11 +139,18 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                               decoration: InputDecoration(
                                 counterText: '',
                                 hintText: '••••••',
-                                hintStyle: TextStyle(color: Colors.grey.shade400),
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                                hintStyle: TextStyle(
+                                  color: Colors.grey.shade400,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 14,
+                                ),
                                 suffixIcon: IconButton(
                                   icon: Icon(
-                                    _obscurePin ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                    _obscurePin
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
                                     color: const Color(0xFF8A8A8A),
                                     size: 20,
                                   ),
@@ -153,18 +162,23 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                                  borderSide: BorderSide(
+                                    color: Colors.blue.shade100,
+                                    width: 1,
+                                  ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFF8635D0),
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
                             ),
 
                             const SizedBox(height: 16),
 
-                            // Campo: Confirme o PIN
                             const Text(
                               'Confirme o PIN',
                               style: TextStyle(
@@ -176,7 +190,10 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                             const SizedBox(height: 2),
                             const Text(
                               'Digite os mesmos 6 dígitos.',
-                              style: TextStyle(fontSize: 12, color: Color(0xFF8A8A8A)),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF8A8A8A),
+                              ),
                             ),
                             const SizedBox(height: 8),
                             TextField(
@@ -187,11 +204,18 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                               decoration: InputDecoration(
                                 counterText: '',
                                 hintText: '••••••',
-                                hintStyle: TextStyle(color: Colors.grey.shade400),
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                                hintStyle: TextStyle(
+                                  color: Colors.grey.shade400,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 14,
+                                ),
                                 suffixIcon: IconButton(
                                   icon: Icon(
-                                    _obscureConfirmPin ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                    _obscureConfirmPin
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
                                     color: const Color(0xFF8A8A8A),
                                     size: 20,
                                   ),
@@ -203,11 +227,17 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(color: Colors.blue.shade100, width: 1),
+                                  borderSide: BorderSide(
+                                    color: Colors.blue.shade100,
+                                    width: 1,
+                                  ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: const BorderSide(color: Color(0xFF8635D0), width: 1.5),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFF8635D0),
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
                             ),
@@ -217,7 +247,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
 
                       const SizedBox(height: 16),
 
-                      // Card informativo da Biometria (Cor Ciano Suave #B3EBF2)
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
@@ -251,7 +280,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
 
                       const SizedBox(height: 24),
 
-                      // Botão Principal: Ativar proteção
                       SizedBox(
                         width: double.infinity,
                         height: 54,
@@ -267,7 +295,7 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFE818B), // Cor Coral
+                            backgroundColor: const Color(0xFFFE818B),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -286,7 +314,11 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+                              Icon(
+                                Icons.arrow_forward,
+                                size: 18,
+                                color: Colors.white,
+                              ),
                             ],
                           ),
                         ),
@@ -294,7 +326,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
 
                       const SizedBox(height: 12),
 
-                      // Botão Secundário: Agora não
                       SizedBox(
                         width: double.infinity,
                         height: 54,
@@ -310,7 +341,10 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
                             );
                           },
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                            side: const BorderSide(
+                              color: Color(0xFFE0E0E0),
+                              width: 1,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
@@ -328,7 +362,6 @@ class _ProtecaoAcessoScreenState extends State<ProtecaoAcessoScreen> {
 
                       const SizedBox(height: 16),
 
-                      // Rodapé explicativo
                       const Center(
                         child: Text(
                           'Sem essa proteção, o aplicativo abrirá sem solicitar PIN.',
